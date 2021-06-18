@@ -1,0 +1,53 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" 
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+    </head>
+    <body>
+        <div th:fragment="header" >
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <a class="navbar-brand" href="#"><img src="/img/logo.gif" height="35px" /></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                    data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav">
+                        <li class="nav-item active"><a class="nav-link" href="/">Home<span class="sr-only">(current)</span></a></li>
+                        <li class="nav-item dropdown"  sec:authorize="hasAuthority('ADMIN')">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                                 th:text="#{es.gossan.app.reseller.menu.admin}">
+                              Admin
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                              <a class="dropdown-item" href="/domain/list" th:text="#{es.gossan.app.reseller.menu.admin.dominios}">Dominios</a>
+                              <a class="dropdown-item" href="/user/list" th:text="#{es.gossan.app.reseller.menu.admin.usuarios}">Usuarios</a>
+                            </div>
+                          </li>
+<!--                         <li class="nav-item "><a class="nav-link" href="/domain/list" sec:authorize="hasAuthority('ADMIN')">Dominios</a></li> -->
+<!--                         <li class="nav-item "><a class="nav-link" href="/user/list" sec:authorize="hasAuthority('ADMIN')">Usuarios</a></li> -->
+                        <li class="nav-item "><a class="nav-link" href="/customer/list" sec:authorize="isAuthenticated()" th:text="#{es.gossan.app.reseller.menu.clientes}">Clientes</a></li>
+                        <li class="nav-item "><a class="nav-link" href="/line/list" sec:authorize="isAuthenticated()" th:text="#{es.gossan.app.reseller.menu.lineas}">Lineas</a></li>
+                        <li class="nav-item "><a class="nav-link" href="/line/port/list" sec:authorize="isAuthenticated()" th:text="#{es.gossan.app.reseller.menu.portabildiad}">Consulta Portabilidad</a></li>
+                        <li class="nav-item "><a class="nav-link" href="/cdr/list" sec:authorize="isAuthenticated()" th:text="#{es.gossan.app.reseller.menu.cdrs}"></a></li>
+                        <li class="nav-item "><a class="nav-link" href="/support/" sec:authorize="isAuthenticated()" th:text="#{es.gossan.app.reseller.support.incidencia}"></a></li>
+                    </ul>
+                </div>
+                <span class="nav-link text-uppercase"> 
+                    [[${#httpServletRequest.remoteUser}]]
+                </span>
+                <form th:action="@{/logout}" method="post" id="logoutForm" sec:authorize="isAuthenticated()">
+                    <a href="#" class="text-secondary" onclick="$('#logoutForm').submit();" >
+                        <i class="fas fa-power-off" alt="Salir"></i>
+                    </a>
+                </form>
+            </nav>
+        </div>
+        <div th:fragment="header-login">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <a class="navbar-brand" href="#"><img src="/img/logo.gif" height="35px" /></a>
+            </nav>
+        </div>
+    </body>
+</html>

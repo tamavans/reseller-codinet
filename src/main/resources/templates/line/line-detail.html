@@ -1,0 +1,76 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                <h5>
+                    <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                    <a th:href="@{'/customer/info/'}+${customer.id}">
+                        <small>
+                                <span th:text="${customer.name}"></span>
+                                <span th:text="${customer.surname}"></span>
+                                <span th:text="${customer.secondSurname}"></span> - 
+                                <span th:text="${customer.fiscalId}"></span>
+                        </small>
+                    </a>
+                </h5>
+                
+                    <div class="card separator">
+                        <h5 class="card-header" th:text="${line.msisdns}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="row separator">
+                            
+                                <div class="form-group col-md-6">
+                                    <label th:text="#{es.gossan.app.reseller.port.line.createdate}"></label>
+                                    <input type="text" disabled="disabled" class="form-control" th:field="${line.activateDate}" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label>ICCID</label>
+                                    <input type="text" disabled="disabled" th:field="${line.iccid}" class="form-control"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label>PUK</label>
+                                    <input type="text" disabled="disabled"  th:field="${line.puk}" class="form-control"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="typeIccid" th:text="#{es.gossan.app.reseller.line.detail.tcard}"></label>
+                                    <input type="text" disabled="disabled" th:field="${line.typeIccid}" class="form-control"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label th:text="#{es.gossan.app.reseller.line.portability.state}"></label>
+                                    <input type="text" disabled="disabled" th:field="${line.status}" class="form-control"/>
+                                </div>
+                                
+                            </div>
+                          
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/line/record/'}+${line.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                        </div>
+                    </div>
+
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+    </div>
+</body>
+</html>

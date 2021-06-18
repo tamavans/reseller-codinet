@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Created by Xtratelecom Grupo MasMovil-->
+
+<wsdl:definitions 
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+    xmlns:tns="http://xmlns.example.com/1185524564924/cableMigrarLineasEntreBonosCompartidos" 
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+    xmlns:ns0="http://xmlns.example.com/unique/default/namespace/1185524255961"
+    name="cableMigrarLineasEntreBonosCompartidos" 
+    targetNamespace="http://xmlns.example.com/1185524564924/cableMigrarLineasEntreBonosCompartidos">
+    <wsdl:types>
+
+
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255961" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:element name="cableMigrarLineasEntreBonosCompartidosRequestResponse">
+                <xs:complexType>
+                    <xs:all>
+                        <xs:element name="response">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="datosRespuesta">
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="codigo" type="xs:string"/>
+                                                <xs:element name="descripcion" type="xs:string"/>
+                                                <xs:element name="transactionId" type="xs:string"/>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+								</xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:all>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255961" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:element name="cableMigrarLineasEntreBonosCompartidosRequest">
+                <xs:complexType>                    
+                    <xs:sequence>
+                        <xs:element name="request">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="datosComunes">
+                                        <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="transactionId">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Identificador unico del servicio solicitado</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="21"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+											<xs:element name="timeStamp">
+                                                <xs:annotation>
+                                                    <xs:documentation>Fecha de solicitud del servicio</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:simpleType>
+                                                    <xs:restriction base="xs:string">
+                                                        <xs:maxLength value="23"/>
+                                                    </xs:restriction>
+                                                </xs:simpleType>
+                                            </xs:element> 
+                                            <xs:element name="Id_Cliente">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Id_Cliente</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="12"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+											 <xs:element name="Id_Cliente_Fact">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Id_Cliente_Fact</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="12"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+                                            <xs:element name="usuario">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Usuario que envía la petición</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="30"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+											<xs:element name="Id_Bono">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Identificador del Bono</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="5"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+											<xs:element name="Id_Bono_Dest">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Identificador del Bono</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="5"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>
+											<xs:element name="Id_Unico_Bono">
+                                                <xs:annotation>
+                                                    <xs:documentation>Id único de Bono</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:simpleType>
+                                                    <xs:restriction base="xs:string">
+                                                        <xs:maxLength value="20"/>
+                                                    </xs:restriction>
+                                                </xs:simpleType>
+                                            </xs:element>                      
+											<xs:element name="Id_Unico_Bono_Dest">
+                                                <xs:annotation>
+                                                    <xs:documentation>Id único de Bono destino</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:simpleType>
+                                                    <xs:restriction base="xs:string">
+                                                        <xs:maxLength value="20"/>
+                                                    </xs:restriction>
+                                                </xs:simpleType>
+                                            </xs:element>            
+											<xs:element name="Id_Bono_Adic">
+                                                    <xs:annotation>
+                                                        <xs:documentation>Id_Bonos adicionales a instalar separados por ;</xs:documentation>
+                                                    </xs:annotation>
+                                                    <xs:simpleType>
+                                                        <xs:restriction base="xs:string">
+                                                            <xs:maxLength value="100"/>
+                                                        </xs:restriction>
+                                                    </xs:simpleType>
+                                            </xs:element>	
+										</xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>  											
+									<xs:element name="listaLineas" minOccurs="0">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="datosLinea" maxOccurs="unbounded">
+													<xs:complexType>
+														<xs:sequence>
+															<xs:element name="MSISDN" type="xs:string"/>
+															<xs:element name="Porcentaje" type="xs:string"/>
+														</xs:sequence>
+													</xs:complexType>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+                                 </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+
+    </wsdl:types>
+
+
+
+
+
+    <wsdl:message name="cableMigrarLineasEntreBonosCompartidosRequest">
+        <wsdl:part name="part1" element="ns0:cableMigrarLineasEntreBonosCompartidosRequest"/>
+    </wsdl:message>
+    <wsdl:message name="cableMigrarLineasEntreBonosCompartidosRequestResponse">
+        <wsdl:part name="part1" element="ns0:cableMigrarLineasEntreBonosCompartidosRequestResponse"/>
+    </wsdl:message>
+        
+        
+    <wsdl:portType name="cableMigrarLineasEntreBonosCompartidosPort">
+        <wsdl:operation name="cableMigrarLineasEntreBonosCompartidos">
+            <wsdl:input message="tns:cableMigrarLineasEntreBonosCompartidosRequest"/>
+            <wsdl:output message="tns:cableMigrarLineasEntreBonosCompartidosRequestResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    
+    
+    
+    
+    <wsdl:binding name="cableMigrarLineasEntreBonosCompartidosBinding" type="tns:cableMigrarLineasEntreBonosCompartidosPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="cableMigrarLineasEntreBonosCompartidos">
+            <soap:operation style="document" soapAction="cableMigrarLineasEntreBonosCompartidos"/>
+            <wsdl:input>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="cableMigrarLineasEntreBonosCompartidos">
+        <wsdl:port name="cableMigrarLineasEntreBonosCompartidosSoapService" binding="tns:cableMigrarLineasEntreBonosCompartidosBinding">
+        <soap:address location="http://172.30.122.180/cableoperador/cableMigrarLineasEntreBonosCompartidos"/>
+        </wsdl:port>
+    </wsdl:service>
+
+
+</wsdl:definitions>

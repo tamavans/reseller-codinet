@@ -1,0 +1,91 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+
+        <div class="form-row container" id="formBonus" th:object="${line}">
+            
+            <div class="form-group col-md-12 row "  th:if="${selectedRate.defaults !=null and not selectedRate.defaults.empty}">
+                <label class="col-md-2"  th:text="#{es.gossan.app.reseller.line.portability.bonus.default}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.defaults}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}" checked="checked" disabled="disabled" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.defaults ==null or selectedRate.defaults.empty}"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12 row"  th:if="${selectedRate.options !=null and not selectedRate.options.empty}">
+                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.bonus.opc}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.options}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}"
+                            th:value="${bono.id}" th:field="*{bonos}" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.options ==null or selectedRate.options.empty}"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12 row" th:if="${selectedRate.voice !=null and not selectedRate.voice.empty}">
+                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.bonus.voz}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.voice}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}"
+                            th:value="${bono.id}" th:field="*{bonos}" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.voice ==null or selectedRate.voice.empty}"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12 row" th:if="${selectedRate.data !=null and not selectedRate.data.empty}">
+                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.bonus.datos}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.data}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}"
+                            th:value="${bono.id}" th:field="*{bonos}" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.data ==null or selectedRate.data.empty}"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12 row" th:if="${selectedRate.sms!=null and not selectedRate.sms.empty}">
+                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.bonus.sms}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.sms}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}"
+                            th:value="${bono.id}" th:field="*{bonos}" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.sms==null or selectedRate.sms.empty}"></span>
+                </div>
+            </div>
+            <div class="form-group col-md-12 row" th:if="${selectedRate.confComp !=null and not selectedRate.confComp.empty}">
+                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.bonus.comp}"></label>
+                <div class="col-md-10 row">
+                    <div th:each="bono : ${selectedRate.confComp}" class="col-sm-3 form-check">
+                        <input class="form-check-input" type="checkbox" th:id="${bono.id}"
+                            th:value="${bono.id}" th:field="*{bonos}" /> 
+                        <label class="form-check-label" th:for="${bono.id}" th:text="${bono.name}"></label>
+                    </div>
+                    <span class="font-italic" th:text="#{es.gossan.core.generic.error.no.disponible}" th:if="${selectedRate.confComp ==null or selectedRate.confComp.empty}"></span>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <div layout:fragment="content-script">
+        <script>
+            
+        </script>
+    </div>
+</body>
+</html>

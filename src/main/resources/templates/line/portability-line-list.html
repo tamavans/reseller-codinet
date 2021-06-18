@@ -1,0 +1,148 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   <div class="">
+                   
+                <form action="#" th:action="@{/line/port/list#result}" th:object="${line}" method="post" id="lineForm">
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.searh}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row">
+                            
+                                <div class="form-group col-md-6">
+                                    <label for="contract" th:text="#{es.gossan.app.reseller.line.portability.contrato}"></label>
+                                    <input type="text" class="form-control" th:field="*{contract}" id="contract" maxlength="50" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="contract" th:text="#{es.gossan.app.reseller.line.portability.state}"></label>
+                                    <select class="form-control"
+                                            name="statusLine" 
+                                            th:field="*{statusLine}">
+                                            <option th:text="#{es.gossan.app.reseller.line.portability.state.port}" value="PORTABILITY"
+                                                th:selected="*{statusLine} == 'PORTABILITY'"></option>
+                                            <option th:text="#{es.gossan.app.reseller.line.portability.state.cancel_port}" value="PORTABILITY_REJECTED"
+                                                th:selected="*{statusLine} == 'PORTABILITY_REJECTED'"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="line" th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></label>
+                                    <input type="text" class="form-control" th:field="*{msisdns}" id="line" maxlength="15" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{iccid}" id="iccid" maxlength="30" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+	                                <label for="name" th:text="#{es.gossan.app.reseller.customer.field.name}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.name}" id="name" maxlength="200" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+	                                <label for="surname" th:text="#{es.gossan.app.reseller.customer.field.surname}"></label>
+	                                    <input type="text" class="form-control" th:field="*{customer.surname}" id="surname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-4">
+	                                <label for="secondSurname" th:text="#{es.gossan.app.reseller.customer.field.lastsurname}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.secondSurname}" id="secondSurname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-12">
+	                                <label for="fiscalId" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.fiscalId}" id="fiscalId" maxlength="200" />
+	                            </div>
+	                            
+                            </div>
+                            
+                        </div>
+                    </div>
+                        <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <button type="submit" class="btn btn-secondary col-md-2"  th:text="#{es.gossan.core.generic.button.search}"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="result" class="table-responsive separator" th:if="${list!=null and !list.isEmpty()}">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.screen.title.domain}" sec:authorize="hasAuthority('ADMIN')"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.nombre}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.contrato}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.rate}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.state}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.date.final}"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="line: ${list}">
+                            <td sec:authorize="hasAuthority('ADMIN')">
+                                <span th:text="${line.customer.domain.name}" th:if="${line.customer != null and line.customer.domain != null}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/line/record/'}+${line.id}" th:text="${line.msisdns}">
+                                </a>
+                            </td>
+                            <td>
+                                <span th:text="${line.iccid}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                                    <span th:text="${line.customer.name}"></span> 
+                                    <span th:text="${line.customer.surname}"></span> 
+                                    <span th:text="${line.customer.secondSurname}"></span> 
+                                </a>
+                            </td>
+                            <td>
+                                <a th:href="@{'/line/port/detail/'}+${line.contract}" target="_blank"
+                                    th:if="not ${#strings.isEmpty(line.contract)}">
+                                    <span th:text="${line.contract}"></span>
+                                </a>
+                            </td>
+                            <td>
+                                <span th:text="${line.product}"></span>
+                            </td>
+                            <td>
+                                <div  th:if="${line.statusMasMovil} != null">
+	                                <span th:text="${line.statusMasMovil.phase}" th:if="not ${#strings.isEmpty(line.statusMasMovil.phase)}"></span>
+	                                <span th:text="${line.statusMasMovil.phaseId}" th:if="not ${#strings.isEmpty(line.statusMasMovil.phaseId)}"></span>
+	                                <span th:text="${line.statusMasMovil.subState}" th:if="not ${#strings.isEmpty(line.statusMasMovil.subState)}"></span>
+	                                <span th:text="${line.statusMasMovil.subStateId}" th:if="not ${#strings.isEmpty(line.statusMasMovil.subStateId)}"></span>
+                                </div>
+                            </td>
+                            <td>
+                                <span th:text="${#dates.format(line.portingDate, 'dd-MM-yyyy HH:mm')}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

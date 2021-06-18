@@ -1,0 +1,81 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   
+                <form action="#" th:action="@{/support/}" method="post" id="suppoprtForm">
+                     
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.support.incidencia}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row">
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="motivoServicio" th:text="#{es.gossan.app.reseller.support.motivoServicio}"></label>
+                                    <select class="form-control"
+                                            id="motivoServicio"
+                                            name="motivoServicio">
+                                            <option value=""></option>
+                                            <option value="NI EMITE NI RECIBE">NI EMITE NI RECIBE</option>
+                                            <option value="EMITE/NO RECIBE">EMITE/NO RECIBE</option>
+                                            <option value="RECIBE/NO EMITE">RECIBE/NO EMITE</option>
+                                            <option value="CRUCE DE LINEAS">CRUCE DE LINEAS</option>
+                                            <option value="NO ESCUCHA">NO ESCUCHA</option>
+                                            <option value="NO LE ESCUCHAN">NO LE ESCUCHAN</option>
+                                            <option value="PORTABILIDAD">PORTABILIDAD</option>
+                                            <option value="CORTE DATOS MOVIL">CORTE DATOS MOVIL</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="telefono" th:text="#{es.gossan.app.reseller.support.telef}"></label>
+                                    <input type="text" class="form-control" id="telefono" name="telefono" maxlength="100" />
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="email" th:text="#{es.gossan.app.reseller.support.mail}"></label>
+                                    <input type="email" class="form-control" id="email" name="email" maxlength="300"  required="required"/>
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="resumen" th:text="#{es.gossan.app.reseller.support.resumen}"></label>
+                                    <input type="text" class="form-control" id="resumen" name="resumen" maxlength="200" required="required"/>
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="problema" th:text="#{es.gossan.app.reseller.support.problema}"></label>
+                                    <textarea class="form-control" id="problema" name="problema" rows="3" maxlength="1000" required="required"></textarea>
+                                </div>
+                            </div>
+                            
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <button type="submit" class="btn btn-primary col-md-2"  th:text="#{es.gossan.core.generic.button.crear}"></button>
+                        </div>
+                    </div>
+                </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+       <script th:src="@{/js/line/line.js}" ></script>
+       <script th:src="@{/js/line/line-share-bonus.js}" ></script>
+    </div>
+</body>
+</html>

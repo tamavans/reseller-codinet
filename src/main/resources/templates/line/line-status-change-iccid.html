@@ -1,0 +1,62 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                
+                <div class="card">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.line.replace.detail}"></h5>
+                      <div class="card-body">
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.line.portability.telefono}"></label>
+                            <div class="col-sm-10">
+                                <span th:text="${line.msisdn}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                            <div class="col-sm-10">
+                                <span th:text="${line.iccid}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.line.replace.iccid}"></label>
+                            <div class="col-sm-10">
+                                <span th:text="${line.iccidReplacement}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.line.portability.state}"></label>
+                            <div class="col-sm-10">
+                                <span th:text="${line.description}"></span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                  
+                <!-- botonera -->
+                <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/customer/info/'}+${line.customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                            <button type="button" class="btn btn-primary col-sm-12 col-md-2"  th:text="#{es.gossan.core.generic.button.refrescar}" onclick="location.reload();"></button>
+                        </div>
+                </div>
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+    </div>
+</body>
+</html>

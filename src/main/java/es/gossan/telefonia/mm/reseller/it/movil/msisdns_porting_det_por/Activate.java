@@ -1,0 +1,60 @@
+
+package es.gossan.telefonia.mm.reseller.it.movil.msisdns_porting_det_por;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+/**
+ * <p>
+ * Clase Java para anonymous complex type.
+ * 
+ * <p>
+ * El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>
+ * &lt;complexType>
+ *   &lt;complexContent>
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       &lt;sequence>
+ *         &lt;element ref="{http://xmlns.example.com/unique/default/namespace/1185524255900}portDetails"/>
+ *       &lt;/sequence>
+ *     &lt;/restriction>
+ *   &lt;/complexContent>
+ * &lt;/complexType>
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = { "portDetails" })
+@XmlRootElement(name = "activate")
+public class Activate {
+
+    @XmlElement(required = true)
+    protected PortDetails portDetails;
+
+    /**
+     * Obtiene el valor de la propiedad portDetails.
+     * 
+     * @return possible object is {@link PortDetails }
+     * 
+     */
+    public PortDetails getPortDetails() {
+        return portDetails;
+    }
+
+    /**
+     * Define el valor de la propiedad portDetails.
+     * 
+     * @param value
+     *            allowed object is {@link PortDetails }
+     * 
+     */
+    public void setPortDetails(PortDetails value) {
+        this.portDetails = value;
+    }
+
+}

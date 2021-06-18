@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Created by TPHM-->
+<wsdl:definitions 
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+    xmlns:tns="http://xmlns.example.com/1185524564924/cableMsisdnsPorting" 
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+    xmlns:ns0="http://xmlns.example.com/unique/default/namespace/1185524255900"
+    xmlns:ns1="http://xmlns.example.com/unique/default/namespace/1185524255961"
+    name="cableMsisdnsPorting" 
+    targetNamespace="http://xmlns.example.com/1185524564924/cableMsisdnsPorting">
+    <wsdl:types>
+
+
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255961" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:import namespace="http://xmlns.example.com/unique/default/namespace/1185524255900"/> 
+  
+            <xs:element name="msisdnsPortingMaintenanceRequestResponse">
+                <xs:complexType>
+                    <xs:all>
+                        <xs:element name="return" minOccurs="0">
+                            <xs:complexType>
+                                <xs:all>
+                                    <xs:element name="transactionId" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="activationCode" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="activateDescription" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>									
+                                </xs:all>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:all>
+                </xs:complexType>
+          </xs:element>
+        </xs:schema>
+  
+  
+  
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255900" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:import namespace="http://xmlns.example.com/unique/default/namespace/1185524255961"/>
+
+            <xs:element name="instruction">
+                <xs:complexType>
+                
+                <xs:annotation>
+                    <xs:documentation>Header about the transaction</xs:documentation>
+                </xs:annotation>
+                <xs:sequence>
+
+                    <xs:element name="timeStamp">
+                        <xs:annotation>
+                            <xs:documentation>MM/DD/YYYY HH:MM:SS</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:maxLength value="19"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+
+                    
+                    <xs:element name="resellerId">
+                        <xs:annotation>
+                            <xs:documentation>Reseller identification foreach transaction</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:length value="12"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    
+                    <xs:element name="resellerPin">                       
+                        <xs:annotation>
+                            <xs:documentation>Reseller password foreach transaction</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>  
+                            <xs:restriction base="xs:string">
+                                <xs:maxLength value="20"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>    
+                    
+                    <xs:element name="branchId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Identificacion of branch</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>            
+                    
+                    <xs:element name="posId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Point of sale</xs:documentation>
+                        </xs:annotation>                
+                    </xs:element>
+                    
+                    <xs:element name="transactionId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Unique identification for each transaction. This value be set by cliente.</xs:documentation>
+                        </xs:annotation>                                
+                    </xs:element>
+					
+					<xs:element name="refCustomerId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Customer Id</xs:documentation>
+                        </xs:annotation>                                
+                    </xs:element>  
+                    
+                    <xs:element name="operationType">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="NEWPOR"/>
+                            </xs:restriction>
+                        </xs:simpleType>    
+                    </xs:element>
+                    
+                </xs:sequence>
+            </xs:complexType>
+            
+            </xs:element>                            
+           
+            <xs:element name="Operation">
+                <xs:complexType>                    
+                    <xs:sequence>
+                        <xs:element ref="ns0:instruction" />
+						<xs:element ref="ns0:activate"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+			
+			
+			<xs:element name="activate">
+              <xs:complexType>  
+                <xs:sequence>
+                    <xs:element ref="ns0:numberPortDetails"/>	
+					<xs:element ref="ns0:productDetails"/>	
+					<xs:element ref="ns0:clientDetails"/>	
+					<xs:element ref="ns0:address"/>						
+                    <xs:element minOccurs="0" ref="ns0:bonoCompartido"/>						
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>            
+            
+            
+            <xs:element name="numberPortDetails">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="newIccid" type="xs:string"/> 
+					<xs:element name="fromSIMCardNumber" type="xs:string"/>
+					<xs:element name="fromServiceProvider" type="xs:string"/>
+					<xs:element name="fromPhoneNumber" type="xs:string"/>
+					<xs:element name="fromContractType">
+                        <xs:annotation>
+                            <xs:documentation>tipo abono Donante Prepago 1 /postpago 0 </xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="1"/>
+                                <xs:enumeration value="0"/> 															
+                            </xs:restriction>
+                        </xs:simpleType>    
+                    </xs:element>				
+					<xs:element name="portingDate" type="xs:string"/>					
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+			
+			<xs:element name="productDetails">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="productProfile" type="xs:string"/>      
+					<xs:element name="bonosAlta" type="xs:string"/>		
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+			
+			<xs:element name="clientDetails">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="clientType">
+                        <xs:annotation>
+                            <xs:documentation>Cliente tipo Empresa 0/Particular 1</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="1"/>
+                                <xs:enumeration value="0"/> 															
+                            </xs:restriction>
+                        </xs:simpleType>    
+                    </xs:element>
+					<xs:element name="firstName" type="xs:string"/> 
+					<xs:element name="lastName" type="xs:string"/>
+					<xs:element name="secondLastName" type="xs:string"/>
+					<xs:element name="identityType">
+                        <xs:annotation>
+                            <xs:documentation>NIF,NIE,PAS Pasaporte,CIF,TAR Tarjeta Residencia</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="NIF"/>
+                                <xs:enumeration value="NIE"/> 
+								<xs:enumeration value="PAS"/> 								
+								<xs:enumeration value="CIF"/> 								
+								<xs:enumeration value="TAR"/> 									
+                            </xs:restriction>
+                        </xs:simpleType>    
+                    </xs:element>				
+					<xs:element name="identityValue" type="xs:string"/>
+					<xs:element name="identityCountry" type="xs:string" minOccurs="0"/>
+					<xs:element name="companyName" type="xs:string"/>
+					<xs:element name="contactMail" type="xs:string"/>
+					<xs:element name="contactPhone" type="xs:string"/>									
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+			
+			<xs:element name="address">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="streetName" type="xs:string"/>      
+					<xs:element name="propertyNumber" type="xs:string"/>	
+					<xs:element name="flatName" type="xs:string"/>	
+					<xs:element name="locality" type="xs:string"/>	
+					<xs:element name="postalTown" type="xs:string"/>	
+					<xs:element name="country" type="xs:string"/>	
+					<xs:element name="postcode" type="xs:string"/>						
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+            
+            <xs:element name="bonoCompartido">
+             <xs:complexType>
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="lineaFija" type="xs:string"/>
+                    <xs:element name="idBonoCompartido" type="xs:string"/>
+                    <xs:element name="idUnicoBonoCompartido" type="xs:string"/>                    
+					<xs:element name="perfil" type="xs:string"/>
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+            
+            <xs:element name="soap_request">
+                <xs:complexType>                    
+                    <xs:sequence>
+                        <xs:element ref="ns0:Operation"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            
+            
+            <xs:element name="msisdnsPortingMaintenanceRequest">
+                <xs:complexType>                    
+                    <xs:sequence>
+                       <xs:element ref="ns0:soap_request"/>
+                     </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            
+            
+        </xs:schema>
+
+    </wsdl:types>
+
+
+
+
+
+    <wsdl:message name="msisdnsPortingMaintenanceRequest">
+        <wsdl:part name="part1" element="ns0:msisdnsPortingMaintenanceRequest"/>
+    </wsdl:message>
+    <wsdl:message name="msisdnsPortingMaintenanceRequestResponse">
+        <wsdl:part name="part1" element="ns1:msisdnsPortingMaintenanceRequestResponse"/>
+    </wsdl:message>
+        
+        
+    <wsdl:portType name="cableMsisdnsPortingPort">
+        <wsdl:operation name="msisdnsPortingMaintenance">
+            <wsdl:input message="tns:msisdnsPortingMaintenanceRequest"/>
+            <wsdl:output message="tns:msisdnsPortingMaintenanceRequestResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    
+    
+    
+    
+    <wsdl:binding name="cableMsisdnsPortingBinding" type="tns:cableMsisdnsPortingPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="msisdnsPortingMaintenance">
+            <soap:operation style="document" soapAction="msisdnsPortingMaintenance"/>
+            <wsdl:input>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="cableMsisdnsPorting">
+        <wsdl:port name="cableMsisdnsPortingSoapService" binding="tns:cableMsisdnsPortingBinding">
+            <soap:address location="http://dev-wsr.xtratelecom.es/cableoperador/cableMsisdnsPorting"/>
+        </wsdl:port>
+    </wsdl:service>
+
+
+</wsdl:definitions>

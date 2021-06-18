@@ -1,0 +1,118 @@
+div.botonera {
+    margin-top: 20px;
+}
+
+.warning_color{
+	color: #ffc107;
+}
+
+.aviso {
+    color: red;
+    font-style: italic;
+}
+
+.obligatorio {
+    font-weight: bold;
+}
+
+.ui-draggable, .ui-droppable {
+    background-position: top;
+}
+
+.custom-combobox {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-combobox-toggle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin-left: -1px;
+    padding: 0;
+}
+
+.custom-combobox-input {
+    margin: 0;
+    padding: 5px 10px;
+}
+
+.separator {
+	margin-top: 20px;
+}
+
+.menu_icon {
+	font-size: 80px; 
+	margin-top: 20px;
+}
+
+
+
+.customer_status_BAJA {
+	color:red;
+	font-style: italic;
+}
+
+.customer_status_BAJA {
+    color:red;
+    font-style: italic;
+}
+
+.customer_status_BAJA_SOLICITADA{
+    color: #ffc107;
+    font-style: italic;
+}
+
+.customer_icon_status_ACTIVO {
+    color: #28a745;
+}
+
+.customer_icon_status_BAJA {
+    color:red;
+}
+
+.customer_icon_status_BAJA_SOLICITADA{
+    color: #ffc107;
+}
+
+
+.line_icon_status_ACTIVE {
+	 color: #28a745;
+}
+
+.line_icon_status_CANCEL {
+     color: red;
+}
+
+.line_status_CANCEL {
+     color: red;
+}
+
+.line_icon_status_PORTABILITY_REJECTED {
+     color: red;
+}
+
+.line_status_PORTABILITY_REJECTED {
+     color: red;
+     text-decoration: line-through;
+}
+
+/** line status online **/
+.status_label{
+	font-style:  italic;
+	font-weight: bolder;
+}
+
+.status_label_B, .status_label_D, .status_label_S {
+    color: red;
+}
+
+.status_label_J, .status_label_R, .status_label_L, .status_label_H, .status_label_X {
+    color: #ffc107;
+}
+
+/** limit size table **/
+.limit_description{
+	max-width: 230px;
+	overflow-wrap: break-word;
+}

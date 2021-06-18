@@ -1,0 +1,212 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                <h5>
+                    <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                    <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                        <small>
+                                <span th:text="${line.customer.name}"></span>
+                                <span th:text="${line.customer.surname}"></span>
+                                <span th:text="${line.customer.secondSurname}"></span> - 
+                                <span th:text="${line.customer.fiscalId}"></span>
+                        </small>
+                    </a>
+                </h5>
+                <!-- botonera -->
+                <div class="row botonera">
+                        <div class="col-sm"  th:if="${line.statusLine.name() != 'CANCEL'}">
+                            <button type="button" class="btn btn-info col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.activar}"
+                                    th:action="@{'/line/block/unlock/'}+${line.id}"
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                         and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and ${line.statusLine.name()} == 'BLOCK'"
+                                    onclick="doAction(this);"></button>
+                            <button type="button" class="btn btn-outline-primary col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.activar.roaming}"
+                                    th:action="@{'/line/roaming/enable/'}+${line.id}" 
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                        and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and (${line.roamingActive} == null or not ${line.roamingActive})"
+                                    onclick="doAction(this);"></button>
+                            <button type="button" class="btn btn-outline-primary col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.desactivar.roaming}"
+                                    th:action="@{'/line/roaming/disable/'}+${line.id}" 
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                         and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and ${line.roamingActive}"
+                                    onclick="doAction(this);"></button>
+                            <button type="button" class="btn btn-outline-danger col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.fraude}"
+                                    th:action="@{'/line/block/fraude/'}+${line.id}"
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                         and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and ( ${line.statusDetail}  == null or ${line.statusDetail.name()} != 'FRAUDE' )"
+                                    onclick="doAction(this);"></button>
+                            <button type="button" class="btn btn-outline-danger col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.hurto}"
+                                    th:action="@{'/line/block/hurto/'}+${line.id}"
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                         and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and ( ${line.statusDetail}  == null or ${line.statusDetail.name()} != 'HURTO' )"
+                                    onclick="doAction(this);"></button>
+                            <button type="button" class="btn btn-outline-warning col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.restingir.saliente}"
+                                    th:action="@{'/line/block/restric/'}+${line.id}"
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY'
+                                         and ${line.statusLine.name()} != 'PORTABILITY_REJECTED' and ( ${line.statusDetail}  == null or ${line.statusDetail.name()} != 'CALL_BARING' )"
+                                    onclick="doAction(this);"></button>
+                                    <!--/* 
+                            <button type="button" class="btn btn-outline-warning col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.blck.desvio.call}"
+                                    th:action="@{'/line/block/desvio/'}+${line.id}"
+                                    th:if="${line.statusLine.name()} != 'NEW' and ${line.statusLine.name()} != 'PORTABILITY' and ( ${line.statusDetail}  == null or ${line.statusDetail.name()} != 'HOT_LINE' )"
+                                    onclick="doAction(this);"></button>
+                                     */-->
+                        </div>
+                </div>
+                <form action="#" th:action="@{/line/product/}+${line.id}" th:object="${line}" method="post" id="recordLine">
+                    <div class="card separator">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.data}"></h5>
+                        <div class="card-body">
+                        
+                            
+                            <div class="row">
+                                <label class="col-md-2" th:text="#{es.gossan.app.reseller.line.portability.state}"></label>
+                                <div id="status_online" th:data-line-id="${line.id}">
+                                    <i class="fas fa-circle-notch fa-spin justify-content-center" style="font-size:24px"></i>
+                                </div> 
+                            </div>
+                            <div class="row">
+                                <label for="roaming" class="col-md-2">Roaming</label>
+                                <input type="checkbox" class="col-md-1" th:checked="${line.roamingActive}" id="roaming" disabled="disabled" />
+                            </div>
+                            
+                            
+                            <div class="form-row separator">
+                            
+                                <div class="form-group col-md-6">
+                                    <label for="createDate" th:text="#{es.gossan.app.reseller.port.line.createdate}"></label>
+                                    <input type="text" class="form-control" th:value="${#dates.format(line.createDate, 'dd-MM-yyyy HH:mm')}"  id="createDate" disabled="disabled" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{iccid}" id="iccid" disabled="disabled" />
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="product" th:text="#{es.gossan.app.reseller.line.portability.product}"></label>
+                                    <select th:class="form-control"
+                                            name="product"
+                                            th:field="*{product}"
+                                            th:data-customer-id="${line.customer.id}"
+                                            onchange="handleProduct(this)" disabled="true">
+                                            <option th:each="p : ${products}" th:text="${p.name}" th:value="${p.id}"></option>
+                                    </select>
+                                </div>
+                                
+                                
+                            </div>
+                            <div class="form-row container" id="contentBonus">
+                                <div th:replace="~{line/form-bonus :: #formBonus}"  th:if="*{selectedRate} != null"></div>
+                            </div>
+                          
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/customer/info/'}+${line.customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                            
+                            <a class="btn btn-info col-sm-12 col-md-2" th:href="@{'/line/detail/'}+${line.id}" role="button"
+                                    th:if="${line.statusLine.name()} != 'PORTABILITY_REJECTED'"
+                                     th:text="#{es.gossan.app.reseller.line.btn.detail}"></a>
+                            <a class="btn btn-outline-primary col-sm-12 col-md-2"  
+                                    th:text="#{es.gossan.app.reseller.line.btn.bono.adicional}"
+                                    th:href="@{'/line/bonus/additional/'}+${line.id}"
+                                     th:if="${line.statusLine.name() != 'CANCEL'}  and ${line.statusLine.name()} != 'PORTABILITY_REJECTED'  and ${line.statusLine.name()} != 'PORTABILITY'"></a>
+                            <a class="btn btn-warning col-sm-12 col-md-2" th:href="@{'/line/risk/'}+${line.id}" role="button" th:text="#{es.gossan.app.reseller.risk}"
+                                    th:if="${line.statusLine.name() != 'CANCEL'}  and ${line.statusLine.name()} != 'PORTABILITY_REJECTED'  and ${line.statusLine.name()} != 'PORTABILITY'"></a>
+                            <a class="btn btn-danger col-sm-12 col-md-2" href="#" role="button"  data-toggle="modal" data-target="#modalPortCancel" th:text="#{es.gossan.core.generic.button.cancel}" 
+                               th:if="${line.statusLine.name() == 'PORTABILITY'}"  th:record_id="${line.id}"></a>
+                            <a role="button" class="btn btn-danger col-sm-12 col-md-2"  href="#"  data-toggle="modal" data-target="#eLiminarModal" th:text="#{es.gossan.core.generic.button.delete}" 
+                               th:if="${line.statusLine.name() != 'CANCEL'}"
+                               sec:authorize="hasAuthority('ADMIN')" th:record_id="${line.id}"></a>
+                        </div>
+                    </div>
+                </form>
+                
+                <form action="#" th:action="@{/line/cancel/} + ${line.id}"
+                    method="post" onkeypress="return checkEnter(event)"
+                    id="formEliminar">
+	                <div class="modal fade" id="eLiminarModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+	                    <div class="modal-dialog" role="document">
+	                        <div class="modal-content">
+	                            <div class="modal-header">
+	                                <h5 class="modal-title" id="exampleModalLabel"
+	                                    th:text="#{es.gossan.core.generic.delete.title}"></h5>
+	                                <button type="button" class="close" data-dismiss="modal"
+	                                    aria-label="Close">
+	                                    <span aria-hidden="true">&times;</span>
+	                                </button>
+	                            </div>
+	                            <div class="modal-body"
+	                                th:text="#{es.gossan.core.generic.delete.message}"></div>
+	
+	                            <div class="modal-footer">
+	                                <button type="button" class="btn btn-secondary"
+	                                    data-dismiss="modal"
+	                                    th:text="#{es.gossan.core.generic.no}"></button>
+	                                <button type="button" class="btn btn-danger"
+	                                    onclick="this.disabled=true; $('#formEliminar').submit();"
+	                                    th:text="#{es.gossan.core.generic.si}"></button>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+                </form>
+                
+                <form action="#" th:action="@{/line/port/cancel/} + ${line.id}"
+                    method="post" onkeypress="return checkEnter(event)"
+                    id="formPortCancel">
+                    <div class="modal fade" id="modalPortCancel" tabindex="-1" role="dialog" aria-labelledby="portModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="portModalLabel" th:text="#{es.gossan.core.generic.delete.title}"></h5>
+                                    <button type="button" class="close" data-dismiss="modal"
+                                        aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body" th:text="#{es.gossan.app.reseller.line.portability.cancel.message}"></div>
+    
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-dismiss="modal"
+                                        th:text="#{es.gossan.core.generic.no}"></button>
+                                    <button type="button" class="btn btn-danger"
+                                        onclick="this.disabled=true; $('#formPortCancel').submit();"
+                                        th:text="#{es.gossan.core.generic.button.cancel}"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script th:src="@{/js/line/line-info.js}" ></script>
+    </div>
+</body>
+</html>

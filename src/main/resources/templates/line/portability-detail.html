@@ -1,0 +1,103 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+            <div class="card">
+                <h5 class="card-header"
+                    th:text="#{es.gossan.app.reseller.line.portability.detail}"></h5>
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${line.msisdns}"></h5>
+                    <div class="row">
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.contrato}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                            <label th:text="${line.contract}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.portability.titular}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                            <label th:text="${line.titular.name}"></label>
+                            <label th:text="${line.titular.surname}" th:if="not ${#strings.isEmpty(line.titular.surname)}"></label>
+                            <label th:text="${line.titular.secondSurname}" th:if="not ${#strings.isEmpty(line.titular.secondSurname)}"></label>
+                            -
+                            <label th:text="${line.titular.fiscalId}"></label>
+                       </div>
+                       
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${line.iccid}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.fromIccid}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${line.fromIccid}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.rate}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${line.product}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.bonus}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                            <div class ="row">
+                            <div th:each="bono : ${line.bonos}" class="col-sm-12">
+                                <span  th:text="${bono.name}"></span>
+                            </div>
+                            </div>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.date.request}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${#dates.format(line.requestDate, 'dd-MM-yyyy HH:mm')}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.date.final}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${#dates.format(line.portingDate, 'dd-MM-yyyy HH:mm')}"></label>
+                       </div>
+                       
+                       <div class="col-md-2 col-sm-12">
+                           <label th:text="#{es.gossan.app.reseller.line.portability.state}"></label>
+                       </div>
+                       <div class="col-md-10 col-sm-12">
+                                <label th:text="${line.StatusMasMovil.phase}"></label><br />
+                                <label th:text="${line.StatusMasMovil.phaseId}" th:if=" not ${#strings.isEmpty(line.StatusMasMovil.phaseId)}"></label> 
+                                <label th:text="'- '+${line.StatusMasMovil.subState}" th:if=" not ${#strings.isEmpty(line.StatusMasMovil.subState)}"></label>  
+                                <label th:text="'- '+${line.StatusMasMovil.subStateId}" th:if=" not ${#strings.isEmpty(line.StatusMasMovil.subStateId)}"></label>
+                       </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

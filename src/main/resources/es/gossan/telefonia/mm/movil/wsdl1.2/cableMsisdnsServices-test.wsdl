@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Created by TPHM-->
+<wsdl:definitions 
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+    xmlns:tns="http://xmlns.example.com/1185524564924/cableMsisdns" 
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" 
+    xmlns:ns0="http://xmlns.example.com/unique/default/namespace/1185524255900"
+    xmlns:ns1="http://xmlns.example.com/unique/default/namespace/1185524255961"
+    name="cableMsisdns" 
+    targetNamespace="http://xmlns.example.com/1185524564924/cableMsisdns">
+    <wsdl:types>
+
+
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255961" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:import namespace="http://xmlns.example.com/unique/default/namespace/1185524255900"/> 
+  
+            <xs:element name="msisdnsMaintenanceRequestResponse">
+                <xs:complexType>
+                    <xs:all>
+                        <xs:element name="return" minOccurs="0">
+                            <xs:complexType>
+                                <xs:all>
+                                    <xs:element name="transactionId" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="activationCode" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="activateDescription" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation></xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>									
+                                </xs:all>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:all>
+                </xs:complexType>
+          </xs:element>
+        </xs:schema>
+  
+  
+  
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.example.com/unique/default/namespace/1185524255900" elementFormDefault="qualified" attributeFormDefault="unqualified">
+            <xs:import namespace="http://xmlns.example.com/unique/default/namespace/1185524255961"/>
+
+            <xs:element name="instruction">
+                <xs:complexType>
+                
+                <xs:annotation>
+                    <xs:documentation>Header about the transaction</xs:documentation>
+                </xs:annotation>
+                <xs:sequence>
+
+                    <xs:element name="timeStamp">
+                        <xs:annotation>
+                            <xs:documentation>MM/DD/YYYY HH:MM:SS</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:maxLength value="19"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+
+                    
+                    <xs:element name="resellerId">
+                        <xs:annotation>
+                            <xs:documentation>Reseller identification foreach transaction</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:length value="12"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    
+                    <xs:element name="resellerPin">                       
+                        <xs:annotation>
+                            <xs:documentation>Reseller password foreach transaction</xs:documentation>
+                        </xs:annotation>
+                        <xs:simpleType>  
+                            <xs:restriction base="xs:string">
+                                <xs:maxLength value="20"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>    
+                    
+                    <xs:element name="branchId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Identificacion of branch</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>            
+                    
+                    <xs:element name="posId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Point of sale</xs:documentation>
+                        </xs:annotation>                
+                    </xs:element>
+                    
+                    <xs:element name="transactionId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Unique identification for each transaction. This value be set by cliente.</xs:documentation>
+                        </xs:annotation>                                
+                    </xs:element>
+					
+					<xs:element name="refCustomerId" type="xs:string">
+                        <xs:annotation>
+                            <xs:documentation>Customer Id</xs:documentation>
+                        </xs:annotation>                                
+                    </xs:element>  
+                    
+                    <xs:element name="operationType">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:enumeration value="SERVICE"/>
+                            </xs:restriction>
+                        </xs:simpleType>    
+                    </xs:element>
+                    
+                </xs:sequence>
+            </xs:complexType>
+            
+            </xs:element>
+                            
+            <xs:element name="activate">
+              <xs:complexType>  
+                <xs:sequence>
+                    <xs:element ref="ns0:lineDetails"/>	
+					<xs:element ref="ns0:lineServices"/>						
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>            
+            
+            
+            <xs:element name="lineDetails">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="msisdn" type="xs:string"/> 
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+			
+			<xs:element name="lineServices">
+             <xs:complexType>
+                <xs:sequence>
+					<xs:element name="serviceAction" type="xs:string"/> 
+                </xs:sequence>
+             </xs:complexType>
+            </xs:element>
+			             
+            <xs:element name="Operation">
+                <xs:complexType>                    
+                    <xs:sequence>
+                        <xs:element ref="ns0:instruction" />
+                        <xs:element ref="ns0:activate"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            
+            <xs:element name="soap_request">
+                <xs:complexType>                    
+                    <xs:sequence>
+                        <xs:element ref="ns0:Operation"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            
+            
+            <xs:element name="msisdnsMaintenanceRequest">
+                <xs:complexType>                    
+                    <xs:sequence>
+                       <xs:element ref="ns0:soap_request"/>
+                     </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            
+            
+        </xs:schema>
+
+    </wsdl:types>
+
+
+
+
+
+    <wsdl:message name="msisdnsMaintenanceRequest">
+        <wsdl:part name="part1" element="ns0:msisdnsMaintenanceRequest"/>
+    </wsdl:message>
+    <wsdl:message name="msisdnsMaintenanceRequestResponse">
+        <wsdl:part name="part1" element="ns1:msisdnsMaintenanceRequestResponse"/>
+    </wsdl:message>
+        
+        
+    <wsdl:portType name="cableMsisdnsPort">
+        <wsdl:operation name="msisdnsMaintenance">
+            <wsdl:input message="tns:msisdnsMaintenanceRequest"/>
+            <wsdl:output message="tns:msisdnsMaintenanceRequestResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    
+    
+    
+    
+    <wsdl:binding name="cableMsisdnsBinding" type="tns:cableMsisdnsPort">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="msisdnsMaintenance">
+            <soap:operation style="document" soapAction="msisdnsMaintenance"/>
+            <wsdl:input>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" parts="part1"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="cableMsisdns">
+        <wsdl:port name="cableMsisdnsSoapService" binding="tns:cableMsisdnsBinding">
+            <soap:address location="http://dev-wsr.xtratelecom.es/cableoperador/cableMsisdns"/>
+        </wsdl:port>
+    </wsdl:service>
+
+
+</wsdl:definitions>

@@ -1,0 +1,85 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+        <div class="container-fluid">
+            <h5>
+                <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                <a th:href="@{'/customer/info/'}+${customer.id}">
+                <small>
+                    <span th:text="${customer.name}"></span>
+                    <span th:text="${customer.surname}"></span>
+                    <span th:text="${customer.secondSurname}"></span> - 
+                    <span th:text="${customer.fiscalId}"></span>
+                </small>
+                </a>
+            </h5>
+            <form action="#" th:action="@{/line/bonus/additional/} + ${line.id}+'/'" 
+                method="post" id="additionalBonusLineForm">
+                
+                <div class="card">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.line.additional.bonus.line.alta}"></h5>
+                      <div class="card-body">
+                        
+                        <div class="form-group col-md-12">
+                                    <label for="bonoselected" th:text="#{es.gossan.app.reseller.line.additional.bonus.field}"></label>
+                                    <select class="form-control"
+                                            id="bonoselected"
+                                            name="bonoselected">
+                                            <option th:each="item: ${bonos}" th:text="${item.name}" th:value="${item.id}"></option>
+                                    </select>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="row botonera" >
+                    <div class="col-sm">
+                        <button type="submit" class="btn btn-primary col-sm-12 col-md-2" th:text="#{es.gossan.core.generic.button.save}"
+                            onclick="$('#additionalBonusLineForm').attr('action',$('#additionalBonusLineForm').attr('action')+$('#bonoselected')[0].value)"></button>
+                    </div>
+                </div>
+            </form>
+            
+            <div id="result" class="table-responsive separator" th:if="${line.addtionalBonos !=null and !line.addtionalBonos.isEmpty()}">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.additional.bonus.name}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.additional.bonus.status}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.additional.bonus.price}"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="bonus: ${line.addtionalBonos}">
+                            <td>
+                                <span th:text="${bonus.name}"></span>
+                            </td>
+                            <td>
+                                <span th:text="${bonus.status}"></span>
+                            </td>
+                            <td>
+                                <span th:text="${bonus.price}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row botonera" >
+                    <div class="col-sm">
+                        <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/line/record/'}+${line.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

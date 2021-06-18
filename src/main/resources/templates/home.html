@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:th="http://www.thymeleaf.org"
+       layout:decorate="~{layout/template.html}">
+    <head>
+    </head>
+    <body>
+       
+       <section layout:fragment="content">
+         <div style="margin-top: 30px">
+            <div class="row">
+                
+                <div class="col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="card-img-top">
+                            <i class="fas fa-user-circle text-primary menu_icon" style="width: 100%; "></i>
+                        </div>
+                        <div class="card-body">
+                            <a href="/customer/list" class="btn btn-outline-primary col-sm-12" th:text="#{es.gossan.app.reseller.link.customer}"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="card-img-top">
+                            <i class="fas fa-phone-square-alt text-secondary menu_icon"  style="width: 100%; "></i>
+                        </div>
+                        <div class="card-body">
+                            <a href="/line/port/list" class="btn btn-outline-secondary col-sm-12" th:text="#{es.gossan.app.reseller.link.port}"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="card-img-top">
+                            <i class="fas fa-file-alt text-warning menu_icon"  style="width: 100%; "></i>
+                        </div>
+                        <div class="card-body">
+                            <a href="/cdr/list" class="btn btn-outline-warning col-sm-12">CDRS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </div>
+       </section>
+       
+       <div layout:fragment="content-script">
+            <script></script>
+       </div>
+</body>
+</html>

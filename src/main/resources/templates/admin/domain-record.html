@@ -1,0 +1,109 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+            <form action="#" th:action="@{/domain/record}" th:object="${domain}"
+                method="post" id="domainForm">
+                <input type="hidden"  th:field="*{id}" id="id"  maxlength="200"/>
+            
+                <div class="card">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.domain.field.name}"></h5>
+                      <div class="card-body">
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.core.generic.name}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  th:field="*{name}" id="name"  maxlength="200"/>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="pathCDRS" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.domain.field.path.cdrs}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  th:field="*{pathCDRS}" id="pathCDRS"  maxlength="200"/>
+                            </div>
+                        </div>
+                        <!--/* 
+                        <div class="form-group row">
+                            <label for="resellerId" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.domain.field.reseller_id}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  id="resellerId" th:field="*{connectionData.resellerId}"  maxlength="12" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="resellerPin" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.domain.field.reseller_pin}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  id="resellerPin" th:field="*{connectionData.resellerPin}"  maxlength="20" />
+                            </div>
+                        </div>
+                         */-->
+                        <div class="form-group row">
+                            <label for="branchId" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.domain.field.branch_id}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  id="branchId" th:field="*{connectionData.branchId}"  maxlength="12" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="posId" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.domain.field.pos_id}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  id="posId" th:field="*{connectionData.posId}"  maxlength="12" />
+                            </div>
+                        </div>
+                        
+                      </div>
+                  </div>
+                  <div class="row botonera" >
+                    <div class="col-sm">
+                        <button type="submit" class="btn btn-primary" th:text="#{es.gossan.core.generic.button.save}"></button>
+                        <button type="button" class="btn btn-danger"  data-toggle="modal" data-target="#eLiminarModal" th:text="#{es.gossan.core.generic.button.delete}" th:if="${!#strings.isEmpty(id)}" th:record_id="*{id}"></button>
+                        <button type="button" class="btn btn-secondary"  onclick="location.href='/domain/list'" th:text="#{es.gossan.core.generic.button.back}"></button>
+                    </div>
+                </div>
+            </form>
+
+            <form action="#" th:action="@{/domain/delete/} + ${domain.id}"
+                method="post" onkeypress="return checkEnter(event)"
+                id="formEliminar">
+                <div class="modal fade" id="eLiminarModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel"
+                                    th:text="#{es.gossan.core.generic.delete.title}"></h5>
+                                <button type="button" class="close" data-dismiss="modal"
+                                    aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body"
+                                th:text="#{es.gossan.core.generic.delete.message}"></div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                    data-dismiss="modal"
+                                    th:text="#{es.gossan.core.generic.no}"></button>
+                                <button type="button" class="btn btn-danger"
+                                    onclick="this.disabled=true; $('#formEliminar').submit();"
+                                    th:text="#{es.gossan.core.generic.si}"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                <h5>
+                    <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                    <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                        <small>
+                                <span th:text="${line.customer.name}"></span>
+                                <span th:text="${line.customer.surname}"></span>
+                                <span th:text="${line.customer.secondSurname}"></span> - 
+                                <span th:text="${line.customer.fiscalId}"></span>
+                        </small>
+                    </a>
+                </h5>
+                <form action="#" th:action="@{/line/iccid/change/}+${line.id}"  method="post" id="linesForm">
+                    <div class="card separator">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.data}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row separator">
+                            
+                                <div class="form-group col-md-6">
+                                    <label for="msisdns" th:text="#{es.gossan.app.reseller.line.portability.telefono}"></label>
+                                    <input type="text" class="form-control" th:field="${line.msisdns}" id="msisdns" name="msisdns" disabled="disabled" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="${line.iccid}" id="iccid" name="iccid" disabled="disabled"  />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccidNew" th:text="#{es.gossan.app.reseller.line.replace.iccid}"></label>
+                                    <input type="text" class="form-control" id="iccidNew" name="iccidNew"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="reason" th:text="#{es.gossan.app.reseller.line.replace.reason}"></label>
+                                    <select class="form-control"
+                                            name="reason">
+                                            <option th:each="item: ${reasons}" th:text="${item.name}" th:value="${item.id}"></option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/customer/info/'}+${line.customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                            <button type="submit" class="btn btn-primary col-sm-12 col-md-2"  th:text="#{es.gossan.core.generic.button.update}"></button>
+                        </div>
+                    </div>
+                </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script>
+            function handleProduct( productField){
+                $('#contentBonus').html(Constantes.loading)
+                $.get( "/line/form-bonus/"+productField.getAttribute('data-customer-id')+"/"+productField.value, function( data ) {
+                      $( "#contentBonus" ).html( data );
+                    });
+            }
+        </script>
+    </div>
+</body>
+</html>

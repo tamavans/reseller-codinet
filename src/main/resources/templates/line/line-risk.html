@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+        <div class="container-fluid">
+            <h5>
+                <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                <small>
+                    <span th:text="${line.customer.name}"></span>
+                    <span th:text="${line.customer.surname}"></span>
+                    <span th:text="${line.customer.secondSurname}"></span> - 
+                    <span th:text="${line.customer.fiscalId}"></span>
+                </small>
+                </a>
+            </h5>
+            <form action="#" th:action="@{/line/risk/} + ${line.id}" th:object="${risk}"
+                method="post" id="lineRiskFormRecord">
+                
+                <div class="card">
+                      <h5 class="card-header" th:text="${line.msisdns}"></h5>
+                      <div class="card-body">
+                        
+                        <div class="form-group row">
+                            <label for="margin" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.customer.risk.monthly.margin}"></label>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control"  th:field="*{margin}" id="margin"  maxlength="10" disabled="disabled"/>
+                            </div>
+                            <div class="col-sm-2">
+                                <button type="button" class="btn btn-secondary" id="btn_margin_edit" th:text="#{es.gossan.core.generic.button.editar}" onclick="$('input#margin').prop('disabled', false); $('#btn_margin').removeClass('d-none'); $('#btn_margin_edit').addClass('d-none');"></button>
+                                <button type="submit" class="btn btn-warning d-none" id="btn_margin" 
+                                        th:text="#{es.gossan.app.reseller.customer.risk.btn.change.risk}" btn-action="/margin"
+                                        onclick="$('#lineRiskFormRecord').attr('action',$('#lineRiskFormRecord').attr('action')+'/margin').submit()"></button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="increase" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.customer.risk.increase}"></label>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control"  th:field="*{increase}" id="increase"  maxlength="10" disabled="disabled"/>
+                            </div>
+                            <div class="col-sm-2">
+                                <button type="button" class="btn btn-secondary" id="btn_increase_edit" th:text="#{es.gossan.core.generic.button.editar}" onclick="$('input#increase').prop('disabled', false); $('#btn_increase').removeClass('d-none'); $('#btn_increase_edit').addClass('d-none');"></button>
+                                <button type="submit" class="btn btn-warning d-none" id="btn_increase" 
+                                        th:text="#{es.gossan.app.reseller.customer.risk.btn.extend.risk}" 
+                                        onclick="$('#lineRiskFormRecord').attr('action',$('#lineRiskFormRecord').attr('action')+'/increase').submit()"></button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="amount" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.customer.risk.consumo.actual}"></label>
+                            <div class="col-sm-8">
+                                <input type="number" class="form-control"  th:field="*{amount}" id="amount"  maxlength="10"  disabled="disabled"/>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="increase" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.customer.risk.autolock}"></label>
+                            <div class="col-sm-10">
+                                <input type="checkbox" class="form-control"  name="autolock" id="autolock" value="true" 
+                                    th:checked="*{autolock}"/>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="autoUnlock" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.customer.risk.autoUnlock}"></label>
+                            <div class="col-sm-10">
+                                <input type="checkbox" class="form-control"  name="autoUnlock" id="autoUnlock"  value="true"
+                                     th:checked="*{autoUnlock}" />
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="row botonera" >
+                    <div class="col-sm">
+                        <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/line/record/'}+${line.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                        <button type="submit" class="btn btn-primary col-sm-12 col-md-2" th:text="#{es.gossan.core.generic.button.save}"></button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

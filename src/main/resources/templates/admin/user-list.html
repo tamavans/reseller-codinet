@@ -1,0 +1,49 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.user.field.name}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.user.field.enabled}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.user.field.dominio}" class=""></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.user.field.auths}" class="d-none d-sm-none d-md-block"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user: ${list}">
+                            <td><a th:href="@{'/user/record/'}+${user.id}"><span
+                                    th:text="${user.username}"></span> </a></td>
+                            <td>
+                                <input type="checkbox" th:aria-label="#{es.gossan.app.reseller.user.field.enabled}" 
+                                    disabled="true" th:checked="${user.enabled}">
+                            </td>
+                            <td th:text="${user.domain.name}"></td>
+                            <td th:text="${user.auths}" class="d-none d-sm-none d-md-block"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+             <div class="row botonera" >
+                    <div class="col-sm">
+                        <button type="button" class="btn btn-primary"  onclick="location.href='/user/record'" th:text="#{es.gossan.core.generic.button.nuevo}"></button>
+                    </div>
+             </div>
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

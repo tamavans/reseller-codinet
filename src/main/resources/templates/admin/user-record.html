@@ -1,0 +1,122 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+            <form action="#" th:action="@{/user/record}" th:object="${user}"
+                method="post" id="userForm">
+                <input type="hidden"  th:field="*{id}" id="id"  maxlength="200"/>
+            
+                <div class="card">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.domain.field.name}"></h5>
+                      <div class="card-body">
+                        
+                        <div class="form-group row">
+                            <label for="name" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.user.field.name}"></label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control"  th:field="*{username}" id="name"  maxlength="20"/>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="password" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.user.field.passwd}"></label>
+                            <div class="col-sm-10">
+                                <input type="password" class="form-control"  th:field="*{password}" id="password"  maxlength="20"/>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="enabled" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.user.field.enabled}"></label>
+                            <div class="col-sm-10">
+                                <div class="form-check">
+                                    <input class="form-check-input position-static" type="checkbox"
+                                        id="enabled"
+                                        name="enabled"
+                                        th:checked="*{enabled}"
+                                        th:value="true" />
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="form-group row">
+                            <label for="domain" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.user.field.dominio}"></label>
+                            <div class="col-sm-10">
+                                <select 
+                                    th:class="form-control"
+                                    name="domain"
+                                    th:id="domain">
+                                    <option th:each="dom : ${listdomain}" th:text="${dom.name}"
+                                        th:value="${dom.id}" th:selected="${dom.id} == *{domain.id}"></option>
+<!--                                     <option th:each="dom : ${listdomain}" th:text="${dom.name}" th:value="${dom.id}"></option> -->
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group row">
+                            <label for="auths" class="col-sm-2 col-form-label" th:text="#{es.gossan.app.reseller.user.field.auths}"></label>
+                            <div class="col-sm-10">
+                                <select 
+                                    th:field="*{auths}"
+                                    class="form-control" multiple="multiple"
+                                    name="auths" th:id="auths">
+                                    <option th:each="perm : ${permisos}" th:text="${perm}" th:value="${perm}" ></option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                      </div>
+                  </div>
+                  <div class="row botonera" >
+                    <div class="col-sm">
+                        <button type="submit" class="btn btn-primary" th:text="#{es.gossan.core.generic.button.save}"></button>
+                        <button type="button" class="btn btn-danger"  data-toggle="modal" data-target="#eLiminarModal" th:text="#{es.gossan.core.generic.button.delete}" th:if="${!#strings.isEmpty(id)}" th:record_id="*{id}"></button>
+                        <button type="button" class="btn btn-secondary"  onclick="location.href='/user/list'" th:text="#{es.gossan.core.generic.button.back}"></button>
+                    </div>
+                 </div>
+            </form>
+
+            <form action="#" th:action="@{/user/delete/} + ${user.id}"
+                method="post" onkeypress="return checkEnter(event)"
+                id="formEliminar">
+                <div class="modal fade" id="eLiminarModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel"
+                                    th:text="#{es.gossan.core.generic.delete.title}"></h5>
+                                <button type="button" class="close" data-dismiss="modal"
+                                    aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body"
+                                th:text="#{es.gossan.core.generic.delete.message}"></div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                    data-dismiss="modal"
+                                    th:text="#{es.gossan.core.generic.no}"></button>
+                                <button type="button" class="btn btn-danger"
+                                    onclick="this.disabled=true; $('#formEliminar').submit();"
+                                    th:text="#{es.gossan.core.generic.si}"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                <h5>
+                    <span th:text="#{es.gossan.app.reseller.port.line.customer}"></span> 
+                    <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                        <small>
+                                <span th:text="${line.customer.name}"></span>
+                                <span th:text="${line.customer.surname}"></span>
+                                <span th:text="${line.customer.secondSurname}"></span> - 
+                                <span th:text="${line.customer.fiscalId}"></span>
+                        </small>
+                    </a>
+                </h5>
+                <form action="#" th:action="@{/line/product/}+${line.id}" th:object="${line}" method="post" id="linesForm">
+                    <input type="hidden" name="customer_id" th:field="*{customer.id}" th:value="*{customer.id}" /> 
+                    <div class="card separator">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.data}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row separator">
+                            
+                                <div class="form-group col-md-6">
+                                    <label for="createDate" th:text="#{es.gossan.app.reseller.port.line.createdate}"></label>
+                                    <input type="text" class="form-control" th:value="${#dates.format(line.createDate, 'dd-MM-yyyy HH:mm')}"  id="createDate" disabled="disabled" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{iccid}" id="iccid" disabled="disabled" />
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label for="product" th:text="#{es.gossan.app.reseller.line.portability.product}"></label>
+                                    <label th:if="not ${#strings.isEmpty(dateChangeProduct)}"> ( <span th:text="#{es.gossan.app.reseller.line.change.product.date} +' '+ ${#dates.format(dateChangeProduct, 'dd-MM-yyyy')}"></span> )</label>
+                                    <select th:class="form-control"
+                                            name="product"
+                                            th:field="*{product}"
+                                            th:data-customer-id="${line.customer.id}"
+                                            onchange="handleProduct(this)">
+                                            <option th:each="p : ${products}" th:text="${p.name}" th:value="${p.id}" th:data-share-product="${p.share}"></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row container" id="contentBonus">
+                                <div th:replace="~{line/form-bonus :: #formBonus}"  th:if="*{selectedRate} != null"></div>
+                            </div>
+                            
+                            <div class="form-row" id="contentShareBonus">
+                                <div class="col-sm-12" th:if="*{shareBonus} != null and not *{#strings.isEmpty(shareBonus.id)}">
+                                    <div th:replace="~{line/form-share-bonus :: #formShareBonus}" ></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" id="contentBonus">
+	                            <div class="form-group col-md-12">
+	                                    <label for="changeProductDate" th:text="#{es.gossan.app.reseller.line.portability.changeProductDate}"></label>
+	                                    <input type="date" class="form-control" th:field="*{changeProductDate}" id="changeProductDate" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" />
+	                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/customer/info/'}+${line.customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                            <button type="submit" class="btn btn-primary col-sm-12 col-md-2"  th:text="#{es.gossan.core.generic.button.update}"></button>
+                        </div>
+                    </div>
+                </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+       <script th:src="@{/js/line/line.js}" ></script>
+       <script th:src="@{/js/line/line-share-bonus.js}" ></script>
+    </div>
+</body>
+</html>

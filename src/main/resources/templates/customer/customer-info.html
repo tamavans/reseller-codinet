@@ -1,0 +1,143 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                <div class="card">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.datos}"></h5>
+                      <div class="card-body">
+                        <h5 class="card-title">
+                            <i th:class="'far fa-circle customer_icon_status_'+${customer.status}"></i>
+                            <span th:text="${customer.name}"></span> 
+                            <span th:text="${customer.surname}"></span> 
+                            <span th:text="${customer.secondSurname} "></span> 
+                        </h5>
+                        <div class="row">
+                            <div class="col-md-2 col-sm-12">
+                                <h6 th:text="#{es.gossan.app.reseller.customer.field.address}"></h6>
+                            </div>
+                            <div class="col-md-10 col-sm-12">
+                                <address>
+                                    <span th:text="${customer.address.streetName}">, </span>
+                                    <span th:text="${customer.address.num} "></span>
+                                    <span th:text="${customer.address.flatName}"></span> <br/>
+                                    <span th:text="${customer.address.locality}"></span>,  
+                                    <span th:text="${customer.address.postalCode}"></span> <br/> 
+                                    <span th:text="${customer.address.country}"></span> (<span th:text="${customer.address.province}"></span>)<br/>
+                                </address>
+                            </div>
+                            
+                            
+                            
+                            <div class="col-md-2 col-sm-12">
+                                <label th:text="#{es.gossan.app.reseller.customer.field.codigo_externo}"></label>:
+                            </div>
+                            <div class="col-md-10 col-sm-12">
+                                <label th:text="${customer.refClienteMasMovil}"></label> <br/>
+                            </div>
+                            
+                            <div class="col-md-2 col-sm-12">
+                                <label th:text="#{es.gossan.app.reseller.customer.field.contact.email}"></label>:
+                            </div>
+                            <div class="col-md-10 col-sm-12">
+                                <label th:text="${customer.contactInformation.email}"></label> <br/>
+                            </div>
+                            
+                            <div class="col-md-2 col-sm-12">
+                                <label th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></label>:
+                            </div>
+                            <div class="col-md-10 col-sm-12">
+                                <label th:text="${customer.contactInformation.mobile}"></label> <br/>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="row botonera" >
+                    <div class="col-sm">
+                        <a class="btn btn-primary col-md-2" th:href="@{'/customer/record/'}+${customer.id}" role="button" th:text="#{es.gossan.core.generic.button.editar}"></a>
+                        <a class="btn btn-info col-md-2" th:href="@{'/line/create/'}+${customer.id}" role="button" th:text="#{es.gossan.app.reseller.customer.info.btn.alta.nueva}"
+                            th:if="${customer.status.name() != 'BAJA'} and ${customer.status.name() != 'BAJA_SOLICITADA'}"></a>
+                        <a class="btn btn-info col-md-2" th:href="@{'/line/port/create/'}+${customer.id}" role="button" th:text="#{es.gossan.app.reseller.customer.info.btn.portabilidad.nueva}"
+                            th:if="${customer.status.name() != 'BAJA'} and ${customer.status.name() != 'BAJA_SOLICITADA'}"></a>
+                        <a class="btn btn-secondary col-md-2" th:href="@{'/customer/list'}" role="button" th:text="#{es.gossan.core.generic.button.back}"
+                            th:if="${list} == null or ${list.isEmpty()}"></a>
+                    </div>
+                </div>
+                
+                <div class="card separator" th:if="${list} != null and not ${list.isEmpty()}">
+                      <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.info.lines}"></h5>
+                      <div class="card-body">
+                        <div class="conatiner separator" th:each="line: ${list}">
+                            <h5 th:class="'font-italic line_status_'+${line.statusLine}"  th:if="not ${#strings.isEmpty(line.msisdns)}">
+                                <span th:text="${line.msisdns}"></span>
+                                <i class="fas fa-hourglass-half text-warning" style="font-size: 0.7em;" th:if="${line.statusLine.name() == 'PORTABILITY'}"></i>
+                                <i class="fas fa-lock text-warning text-danger" style="font-size: 0.7em;"  th:if="${line.statusLine.name() == 'BLOCK'}"></i>
+                                <i class="fas fa-broadcast-tower text-primary" style="font-size: 0.7em;"  th:if="${line.statusLine.name() == 'ACTIVE'}"></i>
+<!--                                 <i class="fas fa-ban text-danger" style="font-size: 0.7em;" th:if="${line.statusLine.name() == 'INACTIVE'}"></i> -->
+                            </h5>
+                            
+                            <h5 class="font-italic"  th:if="${#strings.isEmpty(line.msisdns)}">
+                                <span th:text="#{es.gossan.app.reseller.customer.info.pdte.recibir}"></span>
+                                <i class="fas fa-hourglass-half text-warning" style="font-size: 0.7em;"></i>
+                            </h5>
+                            <div class="row">
+                                <div class="col-sm-12 col-md-8">
+                                <div class="row">
+                                    <div class="col-md-2 col-sm-12">
+                                        <label th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>:
+                                    </div>
+                                    <div class="col-md-10 col-sm-12">
+                                        <label th:text="${line.iccid}"></label> <br/>
+                                    </div>
+                                    <div class="col-md-2 col-sm-12">
+                                        <label th:text="#{es.gossan.app.reseller.line.portability.product}"></label>:
+                                    </div>
+                                    <div class="col-md-10 col-sm-12">
+                                        <label th:text="${line.product}"></label> <br/>
+                                    </div>
+<!--                                     <div class="col-md-2 col-sm-12"> -->
+<!--                                         <label th:text="#{es.gossan.app.reseller.line.portability.state}"></label>: -->
+<!--                                     </div> -->
+<!--                                     <div class="col-md-10 col-sm-12"> -->
+<!--                                         <label th:text=""></label> <br/> -->
+<!--                                     </div> -->
+                                </div>
+                                </div>
+                                <div class="col-sm-12 col-md-4">
+                                    <a class="btn btn-outline-info" th:href="@{'/line/record/'}+${line.id}" role="button" th:text="#{es.gossan.core.generic.button.detalle}"></a>
+                                    <a class="btn btn-outline-warning" th:href="@{'/line/product/'}+${line.id}" role="button" th:text="#{es.gossan.app.reseller.line.btn.cambio.tarifa}" th:if="${line.statusLine.name() == 'ACTIVE'}"></a>
+                                    <a class="btn btn-outline-warning" th:href="@{'/line/iccid/change/'}+${line.id}" role="button" th:text="#{es.gossan.app.reseller.line.btn.cambio.sim}" th:if="${line.statusLine.name() == 'ACTIVE'}"></a>
+                                    <a class="btn btn-outline-info" th:href="@{'/line/iccid/status/change/'}+${line.id}" role="button" th:text="#{es.gossan.app.reseller.line.btn.consulta.cambio.sim}" th:if="${line.statusLine.name() == 'CHANGE_ICCID'}"></a>
+                                    <a class="btn btn-outline-info" th:href="@{'/line/consumption/'}+${line.id}" role="button" th:text="#{es.gossan.app.reseller.line.btn.consulta.consumo}" th:if="${line.statusLine.name() == 'ACTIVE'}"></a>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                <div class="row botonera" th:if="${list} != null and not ${list.isEmpty()}">
+                    <div class="col-sm">
+                         <a class="btn btn-secondary col-md-2" th:href="@{'/customer/list'}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                    </div>
+                </div>
+                
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

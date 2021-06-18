@@ -1,0 +1,46 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.domain.field.name}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.domain.field.reseller_id}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.domain.field.branch_id}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.domain.field.pos_id}"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="domain: ${list}">
+                            <td><a th:href="@{'/domain/record/'}+${domain.id}"><span
+                                    th:text="${domain.name}"></span> </a></td>
+                            <td th:text="${domain.connectionData.resellerId}"></td>
+                            <td th:text="${domain.connectionData.branchId}"></td>
+                            <td th:text="${domain.connectionData.posId}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+             <div class="row botonera" >
+                    <div class="col-sm">
+                        <button type="button" class="btn btn-primary"  onclick="location.href='/domain/record'" th:text="#{es.gossan.core.generic.button.nuevo}"></button>
+                    </div>
+             </div>
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

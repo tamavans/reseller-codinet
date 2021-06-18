@@ -1,0 +1,146 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   <div class="">
+                   
+                <form action="#" th:action="@{/customer/search#result}" th:object="${customer}" method="post" id="customerForm">
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.searh}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row">
+                                <div class="form-group col-md-4">
+	                                <label for="name" th:text="#{es.gossan.app.reseller.customer.field.name}"></label>
+	                                <input type="text" class="form-control" th:field="*{name}" id="name" maxlength="200" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+	                                <label for="surname" th:text="#{es.gossan.app.reseller.customer.field.surname}"></label>
+	                                    <input type="text" class="form-control" th:field="*{surname}" id="surname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-4">
+	                                <label for="secondSurname" th:text="#{es.gossan.app.reseller.customer.field.lastsurname}"></label>
+	                                <input type="text" class="form-control" th:field="*{secondSurname}" id="secondSurname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-12">
+	                                <label for="fiscalId" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></label>
+	                                <input type="text" class="form-control" th:field="*{fiscalId}" id="fiscalId" maxlength="200" />
+	                            </div>
+	                            
+	                            
+                                <div class="form-group col-md-12">
+                                    <label for="refClienteMasMovil" th:text="#{es.gossan.app.reseller.customer.field.codigo_externo}"></label>
+                                    <input type="text" class="form-control" th:field="*{refClienteMasMovil}" id="refClienteMasMovil" maxlength="200" />
+                                </div>
+                                
+	                            <div class="form-group col-md-6">
+	                                <label for="email" th:text="#{es.gossan.app.reseller.customer.field.contact.email}"></label>
+	                                <input type="text" class="form-control" th:field="*{contactInformation.email}" id="email" maxlength="200" />
+	                            </div>
+	                            
+                                <div class="form-group col-md-6">
+                                    <label for="locality" th:text="#{es.gossan.app.reseller.customer.field.address.locality}"></label>
+                                    <input type="text" class="form-control" th:field="*{address.locality}" id="locality" maxlength="200" />
+                                </div>
+                                
+	                            <div class="form-group col-md-6">
+	                                <label for="phone" th:text="#{es.gossan.app.reseller.customer.field.contact.phone}"></label>
+                                    <input type="text" class="form-control" th:field="*{contactInformation.phone}" id="phone" maxlength="15" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-6">
+	                                <label for="mobile" th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></label>
+                                    <input type="text" class="form-control" th:field="*{contactInformation.mobile}" id="mobile" maxlength="15" />
+	                            </div>
+	                            
+                            </div>
+                            
+                        </div>
+                    </div>
+                        <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <button type="submit" class="btn btn-secondary col-md-2"  th:text="#{es.gossan.core.generic.button.search}"></button>
+                            <button type="button" class="btn btn-primary col-md-2"  onclick="location.href='/customer/record'" th:text="#{es.gossan.core.generic.button.nuevo}"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="result" class="table-responsive separator" th:if="${list!=null and !list.isEmpty()}">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" ></th>
+                            <th scope="col" class="d-none d-md-table-cell" th:text="#{es.gossan.app.screen.title.domain}" sec:authorize="hasAuthority('ADMIN')"></th>
+                            <th scope="col" class="d-none d-md-table-cell" th:text="#{es.gossan.app.reseller.customer.field.codigo_externo}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.customer.field.name}"></th>
+                            <th scope="col"  class="d-none d-md-table-cell" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></th>
+                            <th scope="col" class="d-none d-md-table-cell" th:text="#{es.gossan.app.reseller.customer.field.contact}"></th>
+                            <th scope="col" class="d-none d-md-table-cell" th:text="#{es.gossan.app.reseller.customer.field.address}"></th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="customer: ${list}" th:class="'customer_status_'+${customer.status}">
+                            <td>
+<!--                                 <i class="fas fa-trash-alt warning_color" th:if="${customer.status} != null and ${customer.status.name() == 'BAJA_SOLICITADA'}"> </i> -->
+                                <i th:class="'far fa-circle customer_icon_status_'+${customer.status}"></i>
+                            </td>
+                            <td sec:authorize="hasAuthority('ADMIN')" class="d-none d-md-table-cell" >
+                                <span th:text="${customer.domain.name}" th:if="${customer.domain != null}"></span>
+                            </td>
+                            <td class="d-none d-md-table-cell" > 
+                                <span th:text="${customer.refClienteMasMovil}" ></span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/customer/info/'}+${customer.id}" >
+                                    <span th:text="${customer.name}"></span> 
+                                    <span th:text="${customer.surname}"></span> 
+                                    <span th:text="${customer.secondSurname}"></span> 
+                                </a>
+                            </td>
+                            <td th:text="${customer.fiscalId}"  class="d-none d-md-table-cell"></td>
+                            <td class="d-none d-md-table-cell limit_description">
+                                <span th:text="${customer.contactInformation.email}"></span>
+                                <br th:if="${!#strings.isEmpty(customer.contactInformation.phone)}"/><span th:text="${customer.contactInformation.phone} "></span>
+                                <br th:if="${!#strings.isEmpty(customer.contactInformation.mobile)}" /><span th:text="${customer.contactInformation.mobile}"></span>
+                            </td>
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${customer.address.locality}+', '"></span>
+                                <span th:text="${customer.address.streetName} "></span>
+                                <span th:text="${customer.address.num} "></span>
+                                <span th:text="${customer.address.flatName} "></span>
+                            </td>
+                            <td style="padding: 5px 5px">
+                                <a class="btn btn-outline-primary" role="button" th:href="@{'/customer/info/'}+${customer.id}">
+                                    <i class="fas fa-info"> </i>
+                                </a>
+                                <a class="btn btn-outline-info" th:href="@{'/customer/record/'}+${customer.id}" role="button" th:text="#{es.gossan.core.generic.button.editar}"></a>
+                                <p></p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

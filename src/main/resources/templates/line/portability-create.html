@@ -1,0 +1,302 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   
+                <form action="#" th:action="@{/line/port/create/}+${customer.id}" th:object="${line}" method="post" id="linesPortForm">
+                    <input type="hidden" name="customer_id" th:field="*{customer.id}" th:value="*{customer.id}" /> 
+                    <input type="hidden" name="id" th:field="*{id}" th:value="*{id}" /> 
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.data}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row">
+                                                            
+                                <div class="form-group col-md-4">
+                                    <label for="fromServiceProvider" th:text="#{es.gossan.app.reseller.line.portability.fromServiceProvider}"></label>
+                                    <select th:class="form-control"
+                                            name="fromServiceProvider"
+                                            th:field="*{fromServiceProvider}">
+                                            <option th:each="op : ${operators}" th:text="${op.description}" th:value="${op.id}"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="msisdns" th:text="#{es.gossan.app.reseller.line.portability.telefono}"></label>
+                                    <input type="text" class="form-control" th:field="*{msisdns}" id="msisdns" maxlength="20" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="simCardType" th:text="#{es.gossan.app.reseller.line.portability.simCardType}"></label>
+                                    <select th:class="form-control"
+                                            name="simCardType"
+                                            onchange="handlePrepay(this)"
+                                            th:field="*{simCardType}">
+                                            <option value="POST_PAY" th:text="#{es.gossan.core.generic.no}"></option>
+                                            <option value="PRE_PAY" th:text="#{es.gossan.core.generic.si}"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="fromIccid" th:text="#{es.gossan.app.reseller.line.portability.fromIccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{fromIccid}" id="fromIccid" maxlength="40" disabled="disabled"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{iccid}" id="iccid" maxlength="40" />
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="requestDate" th:text="#{es.gossan.app.reseller.line.portability.requestDate}"></label>
+                                    <input type="date" class="form-control" th:field="*{requestDate}" id="requestDate" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" />
+                                </div>
+                                
+                                <div class="form-group col-md-12">
+                                    <label for="product" th:text="#{es.gossan.app.reseller.line.portability.product}"></label>
+                                    <select th:class="form-control"
+                                            name="product"
+                                            th:field="*{product}"
+                                            th:data-customer-id="${customer.id}"
+                                            onchange="handleProduct(this)">
+                                            <option th:each="p : ${products}" th:text="${p.name}" th:value="${p.id}"
+                                                    th:data-share-product="${p.share}"></option>
+                                    </select>
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="form-row" id="contentBonus">
+                                <div th:replace="~{line/form-bonus :: #formBonus}"  th:if="*{selectedRate} != null"></div>
+                            </div>
+                            
+                            <div class="form-row" id="contentShareBonus">
+                               <div class="col-sm-12" th:if="*{shareBonus} != null and not *{#strings.isEmpty(shareBonus.id)}">
+                                  <div th:replace="~{line/form-share-bonus :: #formShareBonus}"></div>
+                               </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-danger separator" role="alert">
+                       <span th:text="#{es.gossan.app.reseller.customer.data.warning}"></span>
+                    </div>
+                     <!-- Datos Clienter -->
+                    <div class="card separator" id="CustomerCard">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.cliente}"></h5>
+                        <div class="card-body">
+                        
+                        <!-- datos personales -->
+                            <div class="form-row">
+                                
+                                <div class="form-group col-md-12">
+                                    <div class="custom-control custom-switch">
+                                         <input type="checkbox" class="custom-control-input" id="checkTitular"
+                                                name="customerIsTitular"
+                                                th:checked="*{customerIsTitular}"
+                                                onclick="handleTitular(this)" value="true">
+                                         <label class="custom-control-label" for="checkTitular" th:text="#{es.gossan.app.reseller.port.customer.titular}"></label>
+                                     </div>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="name" th:text="#{es.gossan.app.reseller.customer.field.name}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.name}" disabled="disabled" id="customer_name"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="surname" th:text="#{es.gossan.app.reseller.customer.field.surname}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.surname}" disabled="disabled" id="customer_surname"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="secondSurname" th:text="#{es.gossan.app.reseller.customer.field.lastsurname}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.secondSurname}" disabled="disabled" id="customer_secondSurname"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="nationality" th:text="#{es.gossan.app.reseller.customer.field.nationality}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.nationality}" disabled="disabled" id="customer_nationality"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="tipoDocumentoFiscal" th:text="#{es.gossan.app.reseller.customer.field.tiposDocumentos}"></label>
+                                    <select 
+                                            th:class="form-control"
+                                            name="tipoDocumentoFiscal"
+                                            th:field="${customer.tipoDocumentoFiscal}"
+                                            disabled="disabled">
+                                            <option th:each="tipos : ${tiposDocumento}" th:text="${tipos}"
+                                                th:value="${tipos}" th:selected="${tipos} == *{titular.tipoDocumentoFiscal}"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="fiscalId" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.fiscalId}" disabled="disabled" id="customer_fiscalId"  maxlength="15"/>
+                                </div>
+                                
+                                <!-- direccion -->
+<!--                                 <div class="form-group col-md-6"> -->
+<!--                                     <label for="country" th:text="#{es.gossan.app.reseller.customer.field.address.country}"></label> -->
+<!--                                     <input type="text" class="form-control"  th:field="${customer.address.country}" disabled="disabled" id="customer_country"  maxlength="50"/> -->
+<!--                                 </div> -->
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="province" th:text="#{es.gossan.app.reseller.customer.field.address.province}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.province}" disabled="disabled" id="customer_province"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="locality"  th:text="#{es.gossan.app.reseller.customer.field.address.locality}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.locality}" disabled="disabled" id="customer_locality"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="postalCode" th:text="#{es.gossan.app.reseller.customer.field.address.postalCode}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.postalCode}" disabled="disabled" id="customer_postalCode"  maxlength="5"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="streetName" th:text="#{es.gossan.app.reseller.customer.field.address.streetName}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.streetName}" disabled="disabled" id="customer_streetName"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="num" th:text="#{es.gossan.app.reseller.customer.field.address.num}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.num}" disabled="disabled" id="customer_num"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="flatName" th:text="#{es.gossan.app.reseller.customer.field.address.flatName}"></label>
+                                    <input type="text" class="form-control"  th:field="${customer.address.flatName}" disabled="disabled" id="customer_flatName"  maxlength="20"/>
+                                </div>
+                                
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Datos Titular -->
+                    <div class="card separator" id="titularCard"
+                        th:style="*{customerIsTitular} ? 'display: none' : '' " >
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.portability.titular}"></h5>
+                        <div class="card-body">
+                        
+                        <!-- datos personales -->
+                            <div class="form-row">
+                                                                    
+                                <div class="form-group col-md-4">
+                                    <label for="name" th:text="#{es.gossan.app.reseller.customer.field.name}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.name}" id="name"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="surname" th:text="#{es.gossan.app.reseller.customer.field.surname}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.surname}" id="surname"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="secondSurname" th:text="#{es.gossan.app.reseller.customer.field.lastsurname}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.secondSurname}" id="secondSurname"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="nationality" th:text="#{es.gossan.app.reseller.customer.field.nationality}"></label>
+                                    <select id="nationality" 
+                                            th:class="form-control"
+                                            name="nationality"
+                                            th:field="*{titular.nationality}">
+                                            <option th:each="country : ${countries}" th:text="${country.name}"
+                                                th:value="${country.name()}" th:selected="${country.name()} == *{titular.nationality} or *{#strings.isEmpty(titular.nationality)} and ${country.name()} == 'ESP'"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="tipoDocumentoFiscal" th:text="#{es.gossan.app.reseller.customer.field.tiposDocumentos}"></label>
+                                    <select 
+                                            th:class="form-control"
+                                            name="tipoDocumentoFiscal"
+                                            th:field="*{titular.tipoDocumentoFiscal}">
+                                            <option th:each="tipos : ${tiposDocumento}" th:text="${tipos}"
+                                                th:value="${tipos}" th:selected="${tipos} == *{titular.tipoDocumentoFiscal}"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="fiscalId" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.fiscalId}" id="fiscalId"  maxlength="15"/>
+                                </div>
+                                
+                                <!-- direccion -->
+<!--                                 <div class="form-group col-md-6"> -->
+<!--                                     <label for="country" th:text="#{es.gossan.app.reseller.customer.field.address.country}"></label> -->
+<!--                                     <input type="text" class="form-control"  th:field="*{titular.address.country}" id="country"  maxlength="50"/> -->
+<!--                                 </div> -->
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="province" th:text="#{es.gossan.app.reseller.customer.field.address.province}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.province}" id="province"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="locality"  th:text="#{es.gossan.app.reseller.customer.field.address.locality}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.locality}" id="locality"  maxlength="50"/>
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="postalCode" th:text="#{es.gossan.app.reseller.customer.field.address.postalCode}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.postalCode}" id="postalCode"  maxlength="5"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="streetName" th:text="#{es.gossan.app.reseller.customer.field.address.streetName}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.streetName}" id="streetName"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="num" th:text="#{es.gossan.app.reseller.customer.field.address.num}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.num}" id="num"  maxlength="20"/>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="flatName" th:text="#{es.gossan.app.reseller.customer.field.address.flatName}"></label>
+                                    <input type="text" class="form-control"  th:field="*{titular.address.flatName}" id="flatName"  maxlength="20"/>
+                                </div>
+                                
+                            </div>
+                            
+                            
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-md-2" th:href="@{'/customer/info/'}+${customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                            <button type="submit" class="btn btn-primary col-md-2"  th:text="#{es.gossan.core.generic.button.crear}"></button>
+                        </div>
+                    </div>
+                </form>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+       <script th:src="@{/js/line/line.js}" ></script>
+       <script th:src="@{/js/line/line-port.js}" ></script>
+       <script th:src="@{/js/line/line-share-bonus.js}" ></script>
+    </div>
+</body>
+</html>

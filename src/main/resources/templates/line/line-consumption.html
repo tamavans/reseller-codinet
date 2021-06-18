@@ -1,0 +1,198 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   <div class="">
+                   
+                <form action="#" th:action="@{/line/consumption/}+${line.id}+@{#result}" th:object="${filterConsumption}" method="post" id="lineForm">
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.searh}"></h5>
+                        <div class="card-body">
+                            <div class="form-row">
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="name" th:text="#{es.gossan.app.reseller.line.consumption.month}"></label>
+                                    <select class="form-control"
+                                            id="month"
+                                            name="month">
+                                            <option th:each="monthItem : ${months}" th:text="${monthItem.name}" th:value="${monthItem.id}"
+                                                    th:selected="${monthItem.id} == ${filterConsumption.month}"></option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+                                    <label for="surname" th:text="#{es.gossan.app.reseller.line.consumption.year}"></label>
+                                    <select th:class="form-control"
+                                            name="year"
+                                            th:field="*{year}">
+                                            <option th:each="yearItem : ${years}" th:text="${yearItem.name}" th:value="${yearItem.id}"
+                                                th:selected="${yearItem.id} == *{year}"></option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                        <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <button type="submit" class="btn btn-secondary col-md-2"  th:text="#{es.gossan.core.generic.button.search}"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="result" class="table-responsive separator" th:if="${!consumption.data.isEmpty() and !consumption.voice.isEmpty()}">
+                <h5 th:text="#{es.gossan.app.reseller.line.consumption.summary}"></h5>
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.summary.type}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.summary.total}"></th>
+                            <th scope="col" >(Min/ MB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span th:text="#{es.gossan.app.reseller.line.consumption.summary.type.call}"></span>
+                            </td>
+                            <td>
+                                <span th:text="${consumption.summaryVoice.totalCall}"></span>
+                            </td>
+                            
+                            <td>
+                                <span th:text="${#numbers.formatDecimal(consumption.summaryVoice.duration/60,1,2,'POINT')}"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span th:text="#{es.gossan.app.reseller.line.consumption.summary.type.data}"></span>
+                            </td>
+                            <td>
+                                <span th:text="${consumption.summaryData.totalConnection}"></span>
+                            </td>
+                            
+                            <td>
+                                <span th:text="${#numbers.formatDecimal(consumption.summaryData.dowload/1048576,1,2,'POINT')}"></span>
+                                / <span th:text="${#numbers.formatDecimal(consumption.summaryData.upload/1048576,1,2,'POINT')}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="result" class="table-responsive separator" th:if="${!consumption.voice.isEmpty()}">
+                <h5 th:text="#{es.gossan.app.reseller.line.consumption.voiceMobile}"></h5>
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.calledNumber}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.date}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.hour}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.chartTimeSec}" class="d-none d-md-table-cell"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.destinationDetails}" class="d-none d-md-table-cell"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.price}" class="d-none d-md-table-cell"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="apunte: ${consumption.voice}">
+                            <td>
+                                <span th:text="${apunte.calledNumber}"></span>
+                            </td>
+                            
+                            <td th:with="sdf = ${new java.text.SimpleDateFormat('yyyyMMdd')}">
+                                <span th:text="${#dates.format(sdf.parse(apunte.getDate()), 'dd-MM-yyyy')}"></span>
+                            </td>
+                            
+                            <td>
+                                <span th:text="${#strings.substring(apunte.hour,0,2)}+':'+${#strings.substring(apunte.hour,2,4)}+':'+${#strings.substring(apunte.hour,4,6)}"></span>
+                            </td>
+                            
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${apunte.chartTimeSec}"></span>
+                            </td>
+                            
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${apunte.destinationDetails}"></span>
+                            </td>
+                            
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${apunte.price}"></span>
+                            </td>
+                            
+                            
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+            <div id="result4" class="table-responsive separator" th:if="${!consumption.data.isEmpty()}">
+                <h5 th:text="#{es.gossan.app.reseller.line.consumption.data}"></h5>
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.date}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.hour}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.dataDownLink}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.dataUpLink}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.destinationDetails}" class="d-none d-md-table-cell"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.consumption.price}" class="d-none d-md-table-cell"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="apunte: ${consumption.data}">
+                            
+                            <td th:with="sdf = ${new java.text.SimpleDateFormat('yyyyMMdd')}">
+                                <span th:text="${#dates.format(sdf.parse(apunte.getDate()), 'dd-MM-yyyy')}"></span>
+                            </td>
+                            
+                            <td>
+                                <span th:text="${#strings.substring(apunte.hour,0,2)}+':'+${#strings.substring(apunte.hour,2,4)}+':'+${#strings.substring(apunte.hour,4,6)}"></span>
+                            </td>
+                            
+                            <td >
+                                <span th:text="${#numbers.formatDecimal(apunte.dataDownLink/1048576,1,2,'POINT')}"></span>
+                            </td>
+                            
+                            <td >
+                                <span th:text="${#numbers.formatDecimal(apunte.dataUpLink/1048576,1,2,'POINT')}"></span>
+                            </td>
+                            
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${apunte.destinationDetails}"></span>
+                            </td>
+                            
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${apunte.price}"></span>
+                            </td>
+                            
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- botonera -->
+            <div class="row botonera">
+                        <div class="col-sm">
+                            <a class="btn btn-secondary col-sm-12 col-md-2" th:href="@{'/customer/info/'}+${line.customer.id}" role="button" th:text="#{es.gossan.core.generic.button.back}"></a>
+                        </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:th="http://www.thymeleaf.org"
+    layout:decorate="~{layout/template.html}">
+<head>
+</head>
+<body>
+
+    <section layout:fragment="content">
+
+        <div class="container-fluid">
+                   <div class="">
+                   
+                <form action="#" th:action="@{/line/search#result}" th:object="${line}" method="post" id="lineForm">
+                    <div class="card">
+                        <h5 class="card-header" th:text="#{es.gossan.app.reseller.customer.searh}"></h5>
+                        <div class="card-body">
+                        
+                            <div class="form-row">
+                            
+                                <div class="form-group col-md-6">
+                                    <label for="line" th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></label>
+                                    <input type="text" class="form-control" th:field="*{msisdns}" id="line" maxlength="15" />
+                                </div>
+                                
+                                <div class="form-group col-md-6">
+                                    <label for="iccid" th:text="#{es.gossan.app.reseller.line.portability.iccid}"></label>
+                                    <input type="text" class="form-control" th:field="*{iccid}" id="iccid" maxlength="30" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+	                                <label for="name" th:text="#{es.gossan.app.reseller.customer.field.name}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.name}" id="name" maxlength="200" />
+                                </div>
+                                
+                                <div class="form-group col-md-4">
+	                                <label for="surname" th:text="#{es.gossan.app.reseller.customer.field.surname}"></label>
+	                                    <input type="text" class="form-control" th:field="*{customer.surname}" id="surname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-4">
+	                                <label for="secondSurname" th:text="#{es.gossan.app.reseller.customer.field.lastsurname}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.secondSurname}" id="secondSurname" maxlength="200" />
+	                            </div>
+	                            
+	                            <div class="form-group col-md-12">
+	                                <label for="fiscalId" th:text="#{es.gossan.app.reseller.customer.field.fiscalId}"></label>
+	                                <input type="text" class="form-control" th:field="*{customer.fiscalId}" id="fiscalId" maxlength="200" />
+	                            </div>
+	                            
+                            </div>
+                            
+                        </div>
+                    </div>
+                        <!-- botonera -->
+                    <div class="row botonera">
+                        <div class="col-sm">
+                            <button type="submit" class="btn btn-secondary col-md-2"  th:text="#{es.gossan.core.generic.button.search}"></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="result" class="table-responsive separator" th:if="${list!=null and !list.isEmpty()}">
+                <table class="table">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.state}"></th>
+                            <th scope="col" class="d-none d-md-table-cell"  th:text="#{es.gossan.app.screen.title.domain}" sec:authorize="hasAuthority('ADMIN')"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.customer.field.contact.mobile}"></th>
+                            <th scope="col" class="d-none d-md-table-cell"  th:text="#{es.gossan.app.reseller.line.portability.iccid}"></th>
+                            <th scope="col" th:text="#{es.gossan.app.reseller.line.portability.nombre}"></th>
+                            <th scope="col" class="d-none d-md-table-cell"  th:text="#{es.gossan.app.reseller.line.portability.rate}"></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="line: ${list}">
+                            <td>
+                                 <i th:class="'far fa-circle line_icon_status_'+${line.statusLine}"></i>
+                            </td>
+                            <td sec:authorize="hasAuthority('ADMIN')" class="d-none d-md-table-cell" >
+                                <span th:text="${line.customer.domain.name}" th:if="${line.customer != null and line.customer.domain != null}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/line/record/'}+${line.id}" th:text="${line.msisdns}">
+                                </a>
+                            </td>
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${line.iccid}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/customer/info/'}+${line.customer.id}">
+                                    <span th:text="${line.customer.name}"></span> 
+                                    <span th:text="${line.customer.surname}"></span> 
+                                    <span th:text="${line.customer.secondSurname}"></span> 
+                                </a>
+                            </td>
+                            <td class="d-none d-md-table-cell" >
+                                <span th:text="${line.product}"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <div layout:fragment="content-script">
+        <script></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/template.html}">
+    <head>
+    </head>
+    <body>
+    
+       
+       <section layout:fragment="header-content" th:replace="layout/fragments/header :: header-login" >
+       </section>
+       
+       <section layout:fragment="content">
+          <div th:if="${param.logout}">
+            <div class="alert alert-primary" role="alert" th:text="#{es.gossan.app.reseller.login.session.close}">
+            </div>
+          </div>
+          <div class="container col-sm-4">
+            <div class="card">
+                <div class="card-header" th:text="#{es.gossan.app.reseller.login.session}"></div>
+                <div class="card-body">
+                    <div th:if="${param.error}">
+                        <div class="alert alert-danger" role="alert" th:text="#{es.gossan.app.reseller.login.fail}"></div>
+                    </div>
+                    <form th:action="@{/login}" method="post">
+                        <div class="form-group">
+                          <input type="text" class="form-control" name="username" id="username" th:placeholder="#{es.gossan.app.reseller.login.username}"/>
+                        </div>
+                        <div class="form-group">
+                          <input type="password" class="form-control" id="password" name="password" th:placeholder="#{es.gossan.app.reseller.login.password}">
+                        </div>
+                         <button type="submit" class="btn btn-primary col-sm-12" th:text="#{es.gossan.app.reseller.login.btn}"></button>
+                    </form>
+                </div>
+            </div>
+          </div>
+        </section>
+        <div layout:fragment="content-script">
+            <script></script>
+        </div>
+</body>
+</html>

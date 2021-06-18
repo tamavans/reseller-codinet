@@ -1,0 +1,27 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/template.html}">
+    <head>
+    </head>
+    <body>
+
+        <section layout:fragment="content">
+             <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-12 text-center">
+                        <span class="display-1 d-block" th:text="#{es.gossan.app.reseller.error.page.404.title}"></span>
+                        <div class="mb-4 lead" th:text="#{es.gossan.app.reseller.error.page.404.message}"></div>
+                        <a href="/" class="btn btn-link" th:text="#{es.gossan.app.reseller.error.page.inicio}"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div layout:fragment="content-script">
+            <script>
+            </script>
+        </div>
+    
+</body>
+</html>
