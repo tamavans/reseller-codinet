@@ -67,7 +67,7 @@ public class LineShareBonusServiceImpl implements LineShareBonusService {
                 }
             }
         }
-        return bonosCompartidos.entrySet().parallelStream().filter(filtro -> enUso.getOrDefault(filtro.getKey(), 0) < MAX_HITS)
+        return bonosCompartidos.entrySet().parallelStream().filter(filtro -> enUso.getOrDefault(filtro.getKey(), 0) <= MAX_HITS)
                 .map(item -> item.getValue()).sorted((bono1, bono2) -> {
                     if (bono1 == bono2)
                         return 0;
