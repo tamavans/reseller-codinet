@@ -26,7 +26,7 @@ import es.gossan.telefonia.mm.reseller.app.BusinessException;
 
 @Component("ftpConnector")
 @Scope("prototype")
-public class FTPConnector {
+public class FTPConnector implements DownloadManager {
 
     private static final Logger LOGGER = LogManager.getLogger(FTPConnector.class);
 

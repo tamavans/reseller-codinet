@@ -20,6 +20,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -45,7 +46,8 @@ public class CDRServiceImpl implements CDRService {
     @Autowired
     private MailService mailService;
     @Autowired
-    private FTPConnector ftpConnector = null;
+    @Qualifier("sftpConnector")
+    private DownloadManager downloadManager = null;
     @Autowired
     private DiskWriter cdrWriterConnector;
     @Autowired
@@ -64,9 +66,9 @@ public class CDRServiceImpl implements CDRService {
         List<String> errores = new ArrayList<>();
 
         try {
-            ftpConnector.connect();
+            downloadManager.connect();
             cdrWriterConnector.init();
-            List<String> listFileName = ftpConnector.getFiles();
+            List<String> listFileName = downloadManager.getFiles();
             if (listFileName != null && !listFileName.isEmpty()) {
                 for (String fileName : listFileName) {
                     if (!cdrWriterConnector.exists(fileName)) {
@@ -74,7 +76,7 @@ public class CDRServiceImpl implements CDRService {
                         try {
                             try {
                                 cdrWriterConnector.open(fileName);
-                                ftpConnector.processFile(fileName, line -> {
+                                downloadManager.processFile(fileName, line -> {
                                     Optional<Customer> customer = customerService.findByRefNoDomain(getRefCustomer(line));
                                     if (customer.isPresent()) {
                                         try {
@@ -109,7 +111,7 @@ public class CDRServiceImpl implements CDRService {
                 }
             }
         } finally {
-            ftpConnector.disconnect();
+            downloadManager.disconnect();
         }
         if (errores != null && !errores.isEmpty()) {
             StringBuilder sbuild = new StringBuilder("Errores al descargar los CDRS\n\n");
