@@ -7,9 +7,9 @@ import es.gossan.telefonia.mm.reseller.app.dto.it.movil.Bono;
 
 public interface BonosCompartidosMMService {
 
-    List<Bono> findAll();
+    List<Bono> findAll(String shareProductId);
 
-    List<Item> findAllProfile();
+    List<Item> findAllProfile(String shareProductId);
 
-    List<Bono> findVisible();
+    List<Bono> findVisible(String shareProductId);
 }

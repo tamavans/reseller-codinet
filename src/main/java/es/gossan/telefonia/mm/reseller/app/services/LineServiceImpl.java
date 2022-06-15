@@ -96,7 +96,7 @@ public class LineServiceImpl implements LineService {
     }
 
     @Override
-    public List<Line> find(Line line) throws RuleException, BusinessException {
+    public List<Line> find(Line line, boolean productIdToLabel) throws RuleException, BusinessException {
 
         Criteria customerCriteria = null;
         if (!authenticationService.hasPermission(AuthoritiesEnum.ADMIN)) {
@@ -147,7 +147,10 @@ public class LineServiceImpl implements LineService {
 
             return queryLines.stream().map(item -> {
                 Line l = item.toLine();
-                l.setProduct(utilsLineMMAPIService.productLabel(l.getProduct()));
+
+                if (productIdToLabel)
+                    l.setProduct(utilsLineMMAPIService.productLabel(l.getProduct()));
+
                 return l;
             }).collect(Collectors.toList());
         }
@@ -155,7 +158,7 @@ public class LineServiceImpl implements LineService {
     }
 
     @Override
-    public List<Line> findAvailable(Line line) throws RuleException, BusinessException {
+    public List<Line> findAvailable(Line line, boolean productIdToLabel) throws RuleException, BusinessException {
         Criteria customerCriteria = null;
         if (!authenticationService.hasPermission(AuthoritiesEnum.ADMIN)) {
             Domain domain = authenticationService.domain()
@@ -194,7 +197,10 @@ public class LineServiceImpl implements LineService {
         if (queryLines != null)
             return queryLines.stream().map(item -> {
                 Line l = item.toLine();
-                l.setProduct(utilsLineMMAPIService.productLabel(l.getProduct()));
+
+                if (productIdToLabel)
+                    l.setProduct(utilsLineMMAPIService.productLabel(l.getProduct()));
+
                 return l;
             }).collect(Collectors.toList());
         return null;
@@ -245,5 +251,15 @@ public class LineServiceImpl implements LineService {
         }
 
         return returnList;
+    }
+
+    @Override
+    public List<Line> find(Line line) throws RuleException, BusinessException {
+        return find(line, true);
+    }
+
+    @Override
+    public List<Line> findAvailable(Line line) throws RuleException, BusinessException {
+        return findAvailable(line, true);
     }
 }

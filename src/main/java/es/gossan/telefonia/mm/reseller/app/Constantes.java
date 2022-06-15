@@ -83,6 +83,7 @@ public final class Constantes {
         public static final String BONUS_SHARE_LINE = "bonusShareLine";
         public static final String BONUS_SHARE_PROFILE = "profiles";
         public static final String BONUS_SHARE_TYPE = "typeShareBonus";
+        public static final String BONUS_SHARE_PRODUCT = "productShareBonus";
         public static final String REASONS = "reasons";
         public static final String DATE_CHANGE_PRODUCT = "dateChangeProduct";
         public static final String COUNTRIES = "countries";

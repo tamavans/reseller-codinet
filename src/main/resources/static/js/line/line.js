@@ -10,7 +10,7 @@ function handleProduct(productField) {
     // bonos compartidos
     if ('true' == $('#product option[value="' + productField.value + '"]').attr('data-share-product')) {
         $('#contentShareBonus').html(Constantes.loading);
-        $.get("/line/form-bonus/share/new", function(data) {
+        $.get("/line/form-bonus/share/new/" + productField.value, function(data) {
             $("#contentShareBonus").html(data);
         });
     } else {

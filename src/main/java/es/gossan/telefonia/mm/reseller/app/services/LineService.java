@@ -25,4 +25,8 @@ public interface LineService {
 
     List<Line> findActiveOrLastStatus(Line line) throws RuleException, BusinessException;
 
+    List<Line> find(Line line, boolean productIdToLabel) throws RuleException, BusinessException;
+
+    List<Line> findAvailable(Line line, boolean productIdToLabel) throws RuleException, BusinessException;
+
 }

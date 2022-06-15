@@ -2,15 +2,17 @@
  * Controles para los bonos compartidos.
  */
 
-function handleTypeShareBonus(type) {
-    if (type == 0) {
+function handleTypeShareBonus(self) {
+	let jqSelf = $(self);
+
+    if (jqSelf.attr('value') == 0) {
         $('#contentShareBonus').html(Constantes.loading);
-        $.get("/line/form-bonus/share/new", function(data) {
+        $.get("/line/form-bonus/share/new/" + jqSelf.attr('data-share-product'), function(data) {
             $("#contentShareBonus").html(data);
         });
     } else {
         $('#contentShareBonus').html(Constantes.loading);
-        $.get("/line/form-bonus/share/use-customer/" + $('input[name="customer.id"]').attr('value'), function(data) {
+        $.get("/line/form-bonus/share/use-customer/" + $('input[name="customer.id"]').attr('value') + "/" + jqSelf.attr('data-share-product'), function(data) {
             $("#contentShareBonus").html(data);
         });
     }

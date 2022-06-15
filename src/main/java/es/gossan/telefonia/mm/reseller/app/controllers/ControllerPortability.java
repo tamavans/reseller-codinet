@@ -173,9 +173,9 @@ public class ControllerPortability {
 
                 if (Boolean.TRUE.equals(productDefault.getShare())) {
                     if (line.getShareBonus() != null && !StringUtils.isBlank(line.getShareBonus().getIdBonusShare())) {
-                        viewShareBonusHelper.addListSelectUsed(view, line.getCustomer());
+                        viewShareBonusHelper.addListSelectUsed(view, line.getCustomer(), line.getProduct());
                     } else {
-                        viewShareBonusHelper.addListSelectNew(view);
+                        viewShareBonusHelper.addListSelectNew(view, line.getProduct());
                     }
                 }
             } else {

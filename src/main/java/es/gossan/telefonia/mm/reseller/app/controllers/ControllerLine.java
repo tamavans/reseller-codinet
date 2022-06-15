@@ -109,9 +109,9 @@ public class ControllerLine {
                 view.addObject(Constantes.Atributos.SELECTED_PRODUCT, productDefault);
                 if (Boolean.TRUE.equals(productDefault.getShare())) {
                     if (line.getShareBonus() != null && !StringUtils.isBlank(line.getShareBonus().getIdBonusShare())) {
-                        viewShareBonusHelper.addListSelectUsed(view, line.getCustomer());
+                        viewShareBonusHelper.addListSelectUsed(view, line.getCustomer(), line.getProduct());
                     } else {
-                        viewShareBonusHelper.addListSelectNew(view);
+                        viewShareBonusHelper.addListSelectNew(view, line.getProduct());
                     }
                 }
             } else {
@@ -180,7 +180,7 @@ public class ControllerLine {
                         if (p.getId().equals(line.get().getProduct())) {
                             view.addObject(Constantes.Atributos.SELECTED_PRODUCT, p);
                             if (Boolean.TRUE.equals(p.getShare())) {
-                                viewShareBonusHelper.addListSelectUsedLine(view, line.get());
+                                viewShareBonusHelper.addListSelectUsedLine(view, line.get(), line.get().getProduct());
                             }
                             break;
                         }
@@ -210,7 +210,7 @@ public class ControllerLine {
         return view;
     }
 
-    private ModelAndView createProductPostView(Line line, List<MessageDTO> messageList) {
+    private ModelAndView createProductPostView(Line line, List<MessageDTO> messageList, String shareProduct) {
         ModelAndView view = new ModelAndView(Constantes.Vistas.EDIT_LINE);
         view.addObject(Constantes.Atributos.PAGE_TITLE, messagesUtils.getMessage(FinalkeyProperties.SCREEN_TITLE_LINE));
 
@@ -228,9 +228,9 @@ public class ControllerLine {
 
                         if (Boolean.TRUE.equals(p.getShare())) {
                             if (line.getShareBonus() != null && !StringUtils.isBlank(line.getShareBonus().getIdBonusShare())) {
-                                viewShareBonusHelper.addListSelectUsed(view, line.getCustomer());
+                                viewShareBonusHelper.addListSelectUsed(view, line.getCustomer(), shareProduct);
                             } else {
-                                viewShareBonusHelper.addListSelectNew(view);
+                                viewShareBonusHelper.addListSelectNew(view, shareProduct);
                             }
                         }
                         break;
@@ -269,12 +269,13 @@ public class ControllerLine {
             view = new ModelAndView(Constantes.Redirect.CUSTOMER_INFO + entity.get().getCustomer().getId());
         } catch (RuleException re) {
             view = createProductPostView(entity.get(),
-                    Arrays.asList(MessageDTO.builder().type(MessageDTO.Type.ERROR).message(re.getMessage()).build()));
+                    Arrays.asList(MessageDTO.builder().type(MessageDTO.Type.ERROR).message(re.getMessage()).build()), line.getProduct());
         } catch (BusinessException ex) {
             // view = editInfo(id, model);
             LOGGER.error(ex.getMessage(), ex);
             view = createProductPostView(entity.get(), Arrays.asList(
-                    MessageDTO.builder().type(MessageDTO.Type.ERROR).message(messagesUtils.getMessage(FinalkeyProperties.GENERIC_ERROR)).build()));
+                    MessageDTO.builder().type(MessageDTO.Type.ERROR).message(messagesUtils.getMessage(FinalkeyProperties.GENERIC_ERROR)).build()),
+                    line.getProduct());
         }
 
         return view;

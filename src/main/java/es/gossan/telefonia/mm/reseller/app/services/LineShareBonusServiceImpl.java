@@ -40,21 +40,22 @@ public class LineShareBonusServiceImpl implements LineShareBonusService {
     private BonosCompartidosMMService bonosCompartidosMMService;
 
     @Override
-    public List<Bono> availableUniqueBonusCustomer(Customer customer) throws RuleException, BusinessException {
+    public List<Bono> availableUniqueBonusCustomer(Customer customer, String shareProduct) throws RuleException, BusinessException {
 
         Map<String, Bono> bonosCompartidos = new HashMap<>();
         Map<String, Integer> enUso = new HashMap<>();
 
         Map<String, String> mapBonoNames = new HashMap<>();
-        List<Bono> tempCacheBonoCompartido = bonosCompartidosMMService.findAll();
+        List<Bono> tempCacheBonoCompartido = bonosCompartidosMMService.findAll(shareProduct);
         if (tempCacheBonoCompartido != null && !tempCacheBonoCompartido.isEmpty()) {
             mapBonoNames = tempCacheBonoCompartido.stream().collect(Collectors.toMap(bonoKey -> bonoKey.getId(), bonoValue -> bonoValue.getName()));
         }
 
-        List<Line> list = lineService.findAvailable(Line.builder().customer(Customer.builder().id(customer.getId()).build()).build());
+        List<Line> list = lineService.findAvailable(Line.builder().customer(Customer.builder().id(customer.getId()).build()).build(), false);
         if (list != null && !list.isEmpty()) {
             for (Line item : list) {
-                if (item.getShareBonus() != null && !StringUtils.isBlank(item.getShareBonus().getIdBonusShare())) {
+                if (item.getShareBonus() != null && !StringUtils.isBlank(item.getShareBonus().getIdBonusShare())
+                        && StringUtils.equals(item.getProduct(), shareProduct)) {
                     if (!bonosCompartidos.containsKey(item.getShareBonus().getIdBonusShare())) {
                         bonosCompartidos.put(item.getShareBonus().getIdBonusShare(),
                                 Bono.builder().id(item.getShareBonus().getId()).idBonusShare(item.getShareBonus().getIdBonusShare())
@@ -113,17 +114,17 @@ public class LineShareBonusServiceImpl implements LineShareBonusService {
     }
 
     @Override
-    public List<Bono> findAll() {
-        return bonosCompartidosMMService.findAll();
+    public List<Bono> findAll(String shareProduct) {
+        return bonosCompartidosMMService.findAll(shareProduct);
     }
 
     @Override
-    public List<Item> findAllProfile() {
-        return bonosCompartidosMMService.findAllProfile();
+    public List<Item> findAllProfile(String shareProduct) {
+        return bonosCompartidosMMService.findAllProfile(shareProduct);
     }
 
     @Override
-    public List<Bono> findVisible() {
-        return bonosCompartidosMMService.findVisible();
+    public List<Bono> findVisible(String shareProduct) {
+        return bonosCompartidosMMService.findVisible(shareProduct);
     }
 }

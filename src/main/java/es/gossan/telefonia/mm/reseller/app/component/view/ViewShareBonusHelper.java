@@ -25,28 +25,30 @@ public class ViewShareBonusHelper {
     @Autowired
     private LineShareBonusService lineShareBonusService;
 
-    public void addListSelectNew(ModelAndView view) {
+    public void addListSelectNew(ModelAndView view, String shareProduct) {
         view.addObject(Constantes.Atributos.BONUS_SHARE_TYPE, TypeShareBonus.NEW.value());
-        view.addObject(Constantes.Atributos.BONUS_SHARE, lineShareBonusService.findAll());
-        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile());
+        view.addObject(Constantes.Atributos.BONUS_SHARE, lineShareBonusService.findAll(shareProduct));
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile(shareProduct));
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PRODUCT, shareProduct);
     }
 
-    public void addListSelectUsed(ModelAndView view, Customer customer) {
+    public void addListSelectUsed(ModelAndView view, Customer customer, String shareProduct) {
         view.addObject(Constantes.Atributos.BONUS_SHARE_TYPE, TypeShareBonus.USED.value());
         try {
-            view.addObject(Constantes.Atributos.BONUS_SHARE_LINE, lineShareBonusService.availableUniqueBonusCustomer(customer));
+            view.addObject(Constantes.Atributos.BONUS_SHARE_LINE, lineShareBonusService.availableUniqueBonusCustomer(customer, shareProduct));
         } catch (Exception e) {
             LOGGER.error(e.getMessage(), e);
         }
 
-        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile());
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile(shareProduct));
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PRODUCT, shareProduct);
     }
 
-    public void addListSelectUsedLine(ModelAndView view, Line line) {
+    public void addListSelectUsedLine(ModelAndView view, Line line, String shareProduct) {
         view.addObject(Constantes.Atributos.BONUS_SHARE_TYPE, TypeShareBonus.USED.value());
         try {
 
-            List<Bono> bonosDisponibles = lineShareBonusService.availableUniqueBonusCustomer(line.getCustomer());
+            List<Bono> bonosDisponibles = lineShareBonusService.availableUniqueBonusCustomer(line.getCustomer(), shareProduct);
 
             if (line.getShareBonus() != null && !StringUtils.isBlank(line.getShareBonus().getIdBonusShare())) {
 
@@ -65,6 +67,7 @@ public class ViewShareBonusHelper {
             LOGGER.error(e.getMessage(), e);
         }
 
-        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile());
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile(shareProduct));
+        view.addObject(Constantes.Atributos.BONUS_SHARE_PRODUCT, shareProduct);
     }
 }

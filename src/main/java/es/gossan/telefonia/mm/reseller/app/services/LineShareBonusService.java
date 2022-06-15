@@ -13,11 +13,11 @@ public interface LineShareBonusService {
 
     List<Bono> availableUniqueBonusLine(Line line) throws RuleException, BusinessException;
 
-    List<Bono> availableUniqueBonusCustomer(Customer customer) throws RuleException, BusinessException;
+    List<Bono> availableUniqueBonusCustomer(Customer customer, String shareProduct) throws RuleException, BusinessException;
 
-    List<Bono> findAll();
+    List<Bono> findAll(String shareProduct);
 
-    List<Item> findAllProfile();
+    List<Item> findAllProfile(String shareProduct);
 
-    List<Bono> findVisible();
+    List<Bono> findVisible(String shareProduct);
 }

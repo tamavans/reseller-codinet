@@ -67,30 +67,32 @@ public class ControllerLineBonus {
         return view;
     }
 
-    @RequestMapping(value = "share/new", method = RequestMethod.GET)
-    public String newShareBonus(Model model) {
+    @RequestMapping(value = "share/new/{shareProduct}", method = RequestMethod.GET)
+    public String newShareBonus(@PathVariable String shareProduct, Model model) {
         String view = Constantes.Vistas.LINE_FORM_SHARE_BONOS;
 
         model.addAttribute(Constantes.Atributos.LINE, Line.builder().shareBonus(new Bono()).build());
         model.addAttribute(Constantes.Atributos.BONUS_SHARE_TYPE, TypeShareBonus.NEW.value());
-        model.addAttribute(Constantes.Atributos.BONUS_SHARE, lineShareBonusService.findVisible());
-        model.addAttribute(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile());
+        model.addAttribute(Constantes.Atributos.BONUS_SHARE, lineShareBonusService.findVisible(shareProduct));
+        model.addAttribute(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile(shareProduct));
+        model.addAttribute(Constantes.Atributos.BONUS_SHARE_PRODUCT, shareProduct);
         return view;
     }
 
-    @RequestMapping(value = "share/use-customer/{customer}", method = RequestMethod.GET)
-    public String useShareBonusCustomer(@PathVariable String customer, Model model) {
+    @RequestMapping(value = "share/use-customer/{customer}/{shareProduct}", method = RequestMethod.GET)
+    public String useShareBonusCustomer(@PathVariable String customer, @PathVariable String shareProduct, Model model) {
         String view = Constantes.Vistas.LINE_FORM_SHARE_BONOS;
 
         try {
-            List<Bono> bonosCompartidos = lineShareBonusService.availableUniqueBonusCustomer(Customer.builder().id(customer).build());
+            List<Bono> bonosCompartidos = lineShareBonusService.availableUniqueBonusCustomer(Customer.builder().id(customer).build(), shareProduct);
             if (bonosCompartidos != null && !bonosCompartidos.isEmpty()) {
                 model.addAttribute(Constantes.Atributos.LINE, Line.builder().shareBonus(bonosCompartidos.get(0)).build());
                 model.addAttribute(Constantes.Atributos.BONUS_SHARE_TYPE, TypeShareBonus.USED.value());
                 model.addAttribute(Constantes.Atributos.BONUS_SHARE_LINE, bonosCompartidos);
-                model.addAttribute(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile());
+                model.addAttribute(Constantes.Atributos.BONUS_SHARE_PROFILE, lineShareBonusService.findAllProfile(shareProduct));
+                model.addAttribute(Constantes.Atributos.BONUS_SHARE_PRODUCT, shareProduct);
             } else {
-                newShareBonus(model);
+                newShareBonus(shareProduct, model);
                 model.addAttribute(Constantes.Atributos.MESSAGES_SHARE_BONUS, Arrays.asList(MessageDTO.builder().type(MessageDTO.Type.ERROR)
                         .message(messagesUtils.getMessage(FinalkeyProperties.LINE_NO_BONUS_SHARE)).build()));
 
